@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Terrazzo Champions - Empowering Financial Growth Together</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Your existing CSS remains exactly the same - keeping it compact */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9f9f9;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --card-bg: #ffffff;
+            --border-color: #ddd;
+            --shadow-color: rgba(0,0,0,0.1);
+            --navbar-bg: #ffffff;
+            --footer-bg: #2c3e50;
+            --footer-text: #ffffff;
+            --table-header-bg: #2c3e50;
+            --table-header-text: #ffffff;
+            --input-bg: #ffffff;
+            --modal-bg: #ffffff;
+            --danger-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #3498db;
+            --secondary-color: #2c3e50;
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --transition: all 0.3s ease;
+            --border-radius: 10px;
+            --border-radius-sm: 5px;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-hover: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --card-bg: #1e2a3a;
+            --border-color: #2d3e50;
+            --shadow-color: rgba(0,0,0,0.3);
+            --navbar-bg: #0f0f1f;
+            --footer-bg: #0a0a1a;
+            --footer-text: #e0e0e0;
+            --table-header-bg: #0f3460;
+            --table-header-text: #ffffff;
+            --input-bg: #2d3e50;
+            --modal-bg: #1e2a3a;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+            width: 100%;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar {
+            background: var(--navbar-bg);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+        .logo h2 { font-size: 1.5rem; color: var(--text-primary); white-space: nowrap; }
+        .logo span { color: var(--primary-color); }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .nav-links li { margin: 0; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            padding: 0.5rem;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .btn-login, .btn-register {
+            padding: 0.5rem 1.2rem;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.9rem;
+        }
+        .btn-login {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+        .btn-register {
+            background: var(--primary-color);
+            color: #fff !important;
+        }
+        .btn-login:hover { background: var(--primary-color); color: #fff !important; }
+        .btn-register:hover { background: #d35400; }
+        .hamburger {
+            display: none;
+            background: var(--primary-color);
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            min-width: 50px;
+            min-height: 50px;
+        }
+        .settings-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        .theme-toggle input { opacity: 0; width: 0; height: 0; }
+        .theme-toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #2c3e50;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+        .theme-toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+        input:checked + .theme-toggle-slider { background-color: var(--primary-color); }
+        input:checked + .theme-toggle-slider:before { transform: translateX(30px); }
+        .theme-toggle-slider .fa-sun, .theme-toggle-slider .fa-moon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: #fff;
+        }
+        .theme-toggle-slider .fa-sun { left: 8px; }
+        .theme-toggle-slider .fa-moon { right: 8px; }
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        .settings-panel {
+            position: fixed;
+            top: 70px;
+            right: -350px;
+            width: 350px;
+            height: calc(100vh - 70px);
+            background: var(--card-bg);
+            box-shadow: -2px 0 10px var(--shadow-color);
+            z-index: 999;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            border-left: 1px solid var(--border-color);
+        }
+        .settings-panel.open { right: 0; }
+        .settings-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-secondary);
+        }
+        .settings-header h3 { margin: 0; color: var(--text-primary); }
+        .settings-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        .settings-close:hover { color: var(--danger-color); }
+        .settings-body { padding: 20px; }
+        .settings-section { margin-bottom: 25px; }
+        .settings-section h4 {
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            font-size: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+        .setting-item {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .setting-item label { font-weight: 500; color: var(--text-secondary); }
+        .setting-item select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            width: 150px;
+        }
+        .color-option { display: flex; gap: 10px; }
+        .color-preview {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        .color-preview.primary { background: #e67e22; }
+        .color-preview.primary-alt { background: #3498db; }
+        .color-preview.primary-alt2 { background: #27ae60; }
+        .color-preview.primary-alt3 { background: #9b59b6; }
+        .reset-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: #fff;
+            padding: 120px 0 80px;
+            margin-top: 70px;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .hero-content h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; margin-bottom: 1rem; }
+        .hero-content span { color: var(--primary-light); }
+        .hero-content p { font-size: clamp(1rem, 2vw, 1.2rem); margin-bottom: 1.5rem; opacity: 0.9; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary, .btn-secondary {
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            transition: transform 0.3s;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .btn-primary { background: var(--primary-color); color: #fff; }
+        .btn-secondary { background: transparent; color: #fff; border: 2px solid #fff; }
+        .btn-primary:hover, .btn-secondary:hover { transform: translateY(-3px); }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+        }
+        .stat-item h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.3rem; }
+        .stat-item p { font-size: clamp(0.8rem, 1.5vw, 1rem); opacity: 0.9; }
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+        .section-title span { color: var(--primary-color); }
+        .about { padding: 80px 0; background: var(--bg-secondary); }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .about-text h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; }
+        .about-text p { margin-bottom: 1rem; color: var(--text-secondary); }
+        .about-features { list-style: none; margin-top: 1.5rem; }
+        .about-features li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+        .about-features i { color: #27ae60; width: 20px; }
+        .about-image svg { width: 100%; height: auto; max-height: 300px; border-radius: var(--border-radius); }
+        .services { padding: 80px 0; background: var(--bg-primary); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .service-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .service-card i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem; }
+        .service-card h3 { margin-bottom: 0.8rem; }
+        .service-card p { color: var(--text-secondary); }
+        .loans { padding: 80px 0; background: var(--bg-secondary); }
+        .loans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .loan-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        .loan-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .loan-card.popular { border: 2px solid var(--primary-color); }
+        .loan-card.popular::before {
+            content: "Most Popular";
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .loan-header { text-align: center; margin-bottom: 1.5rem; }
+        .loan-header i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 0.8rem; }
+        .loan-header h3 { font-size: 1.5rem; }
+        .loan-amount { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .loan-interest {
+            background: var(--bg-secondary);
+            padding: 0.5rem;
+            border-radius: var(--border-radius-sm);
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: 600;
+        }
+        .loan-features { list-style: none; margin: 1.5rem 0; }
+        .loan-features li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+        .loan-features i { color: #27ae60; width: 18px; }
+        .btn-loan {
+            display: block;
+            text-align: center;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.8rem;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-loan:hover { background: #d35400; }
+        .loan-calculator {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            margin-top: 3rem;
+        }
+        .calculator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .calculator-inputs { padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--border-radius); }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        .calculator-results {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            border-radius: var(--border-radius);
+            color: #fff;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .result-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--border-radius-sm);
+        }
+        .loan-application { padding: 80px 0; background: var(--bg-primary); }
+        .application-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .application-form .form-group { margin-bottom: 1rem; }
+        .application-form input, .application-form select, .application-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        .application-form textarea { resize: vertical; min-height: 100px; }
+        .application-form button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .application-form button:hover { background: #d35400; }
+        .members-section { padding: 80px 0; background: var(--bg-primary); }
+        .members-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+        .member-form-container {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .members-list-container {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+        .member-count {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .search-box { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        .search-box button {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+        }
+        .members-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+        .members-table th, .members-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .members-table th { background: var(--table-header-bg); color: var(--table-header-text); }
+        .member-status { padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-block; }
+        .status-active { background: #d4edda; color: #155724; }
+        .member-actions { display: flex; gap: 0.5rem; }
+        .member-actions button { background: none; border: none; color: var(--primary-color); cursor: pointer; font-size: 1rem; }
+        .loan-status { padding: 80px 0; background: var(--bg-secondary); }
+        .loan-status .table-container { background: var(--card-bg); border-radius: var(--border-radius); padding: 1.5rem; overflow-x: auto; }
+        .loan-status table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+        .loan-status th { background: var(--table-header-bg); color: var(--table-header-text); padding: 1rem; text-align: left; }
+        .loan-status td { padding: 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-primary); }
+        .status-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-badge.approved { background: #d4edda; color: #155724; }
+        .status-badge.pending { background: #fff3cd; color: #856404; }
+        .status-badge.active { background: #cce5ff; color: #004085; }
+        .status-badge.completed { background: #d1e7dd; color: #0a3622; }
+        .status-badge.rejected { background: #f8d7da; color: #721c24; }
+        .action-btn {
+            padding: 0.25rem 0.75rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            background: var(--primary-color);
+            color: white;
+            transition: var(--transition);
+        }
+        .action-btn:hover { background: #d35400; }
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .table-header h3 { margin: 0; }
+        .table-actions select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        .bylaws { padding: 80px 0; background: var(--bg-secondary); }
+        .bylaws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; }
+        .bylaw-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .bylaw-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .bylaw-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .bylaw-icon i { font-size: 28px; color: white; }
+        .bylaw-card h3 { margin-bottom: 1rem; border-bottom: 2px solid var(--primary-color); display: inline-block; }
+        .bylaw-list { list-style: none; margin-top: 0.5rem; }
+        .bylaw-list li { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .bylaw-list li i { width: 20px; color: var(--primary-color); }
+        .note, .warning { padding: 0.8rem; border-radius: var(--border-radius-sm); margin-top: 0.8rem; font-size: 0.85rem; }
+        .note { background: var(--bg-secondary); border-left: 3px solid var(--primary-color); }
+        .warning { background: rgba(231, 76, 60, 0.1); border-left: 3px solid #e74c3c; color: #e74c3c; }
+        .meeting-time { margin-top: 10px; font-weight: 500; color: var(--primary-color); }
+        .withdrawal { margin-top: 10px; padding: 8px; background: var(--bg-secondary); border-radius: var(--border-radius-sm); }
+        .contact { padding: 80px 0; background: var(--bg-primary); }
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .contact-info p { margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+        .contact-info i { color: var(--primary-color); width: 25px; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .social-links a:hover { transform: translateY(-3px); background: #d35400; }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        .contact-form button { width: 100%; padding: 1rem; border: none; cursor: pointer; }
+        .map-section { padding: 50px 0; background: var(--bg-secondary); }
+        .map-container { width: 100%; height: 350px; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow); }
+        .footer { background: var(--footer-bg); color: var(--footer-text); padding: 50px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; color: var(--primary-color); }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-section a { color: var(--footer-text); text-decoration: none; transition: var(--transition); }
+        .footer-section a:hover { color: var(--primary-color); }
+        .footer-section p { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: var(--modal-bg);
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+        .modal-header h3 { color: #fff; margin: 0; }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #fff;
+        }
+        .modal-body { padding: 20px; }
+        .modal-footer { text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border-color); }
+        .modal-footer a { color: var(--primary-color); text-decoration: none; font-weight: 600; }
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .alert {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 10000;
+            min-width: 300px;
+            padding: 15px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border-left: 4px solid var(--primary-color);
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow);
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        @media (max-width: 1024px) { .container { padding: 0 25px; } }
+        @media (max-width: 900px) { .members-grid { grid-template-columns: 1fr; } .calculator-grid { grid-template-columns: 1fr; } .contact-content { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; align-items: center; justify-content: center; }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--navbar-bg);
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: var(--shadow);
+                gap: 1rem;
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+                z-index: 999;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links li { width: 100%; text-align: center; }
+            .nav-links a { display: block; padding: 0.8rem; font-size: 1rem; }
+            .hero { padding: 100px 0 60px; }
+            .hero .container { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+            .hero-buttons { justify-content: center; }
+            .about-content { grid-template-columns: 1fr; text-align: center; }
+            .about-features { text-align: left; display: inline-block; }
+            .services-grid { grid-template-columns: 1fr; }
+            .loans-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-section p { justify-content: center; }
+            .social-links { justify-content: center; }
+            .settings-panel { width: 100%; right: -100%; }
+            .bylaws-grid { grid-template-columns: 1fr; }
+            .member-form-container, .members-list-container { padding: 1.5rem; }
+            .search-box { flex-direction: column; }
+            .search-box button { width: 100%; }
+            .map-container { height: 250px; }
+            .loan-card.popular::before { font-size: 0.6rem; padding: 4px 35px; top: 12px; right: -28px; }
+            .application-form { padding: 1.5rem; }
+            .modal-content { max-width: 95%; }
+        }
+        @media (max-width: 576px) {
+            .navbar .container { padding: 0.8rem 15px; }
+            .logo h2 { font-size: 1.2rem; }
+            .nav-right { gap: 8px; }
+            .settings-btn { width: 38px; height: 38px; font-size: 1rem; }
+            .theme-toggle { width: 50px; height: 25px; }
+            .theme-toggle-slider:before { height: 18px; width: 18px; left: 3px; bottom: 3px; }
+            input:checked + .theme-toggle-slider:before { transform: translateX(25px); }
+            .hamburger { padding: 8px 12px; font-size: 1.5rem; }
+            .hero { padding: 80px 0 40px; }
+            .hero-stats { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+            .hero-content h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.6rem; }
+            .btn-primary, .btn-secondary { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+            .service-card { padding: 1.5rem; }
+            .loan-card { padding: 1.5rem; }
+            .loan-amount { font-size: 1.5rem; }
+            .members-table { font-size: 12px; }
+            .members-table th, .members-table td { padding: 0.6rem; }
+            .loan-status table { font-size: 12px; }
+            .loan-status th, .loan-status td { padding: 0.6rem; }
+            .bylaw-card { padding: 1.2rem; }
+            .bylaw-icon { width: 50px; height: 50px; }
+            .bylaw-icon i { font-size: 24px; }
+            .alert { min-width: 250px; right: 10px; font-size: 0.85rem; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 15px; }
+            .logo h2 { font-size: 1rem; }
+            .hero-content h1 { font-size: 1.5rem; }
+            .section-title { font-size: 1.4rem; }
+            .hamburger { padding: 6px 10px; min-width: 44px; min-height: 44px; }
+        }
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero { padding: 80px 0 40px; }
+            .nav-links { max-height: 300px; overflow-y: auto; }
+            .modal-content { max-height: 80vh; }
+        }
+        button, a, input[type="submit"] { min-height: 44px; min-width: 44px; }
+        input, select, textarea { font-size: 16px !important; }
+
+        /* Motivation Card */
+.motivation-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.motivation-card:hover {
+    transform: translateY(-5px);
+}
+
+.motivation-card i {
+    font-size: 2rem;
+    opacity: 0.8;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.motivation-card p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin: 15px 0;
+    font-style: italic;
+}
+
+.motivation-card small {
+    opacity: 0.9;
+    font-size: 0.9rem;
+    display: block;
+}
+
+.motivation-card::before {
+    content: '"';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.1;
+    bottom: -20px;
+    right: 10px;
+    font-family: serif;
+}
+
+/* Refresh icon for quote */
+.quote-refresh {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.quote-refresh:hover {
+    background: rgba(255,255,255,0.4);
+    transform: rotate(180deg);
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#dailyQuote {
+    animation: fadeIn 0.5s ease;
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h2>Terrazzo<span>Champions</span></h2>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="dashboard.html">My Dashboard</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#loans">Loans</a></li>
+                <li><a href="#members">Members</a></li>
+                <li><a href="#bylaws">By-Laws</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li id="adminNavLink" style="display: none;"><a href="/admin.html">👑 Admin Dashboard</a></li>
+                <li><a href="#" class="btn-login" id="loginBtn">Login</a></li>
+                <li><a href="#" class="btn-register" id="registerBtn">Join Us</a></li>
+                
+            </ul>
+            <div class="nav-right">
+                <button class="settings-btn" onclick="toggleSettingsPanel()"><i class="fas fa-cog"></i></button>
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeToggle" onchange="toggleTheme()">
+                    <label for="themeToggle" class="theme-toggle-slider">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                    </label>
+                </div>
+                <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="settingsPanel" class="settings-panel">
+        <div class="settings-header">
+            <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+            <button class="settings-close" onclick="toggleSettingsPanel()">&times;</button>
+        </div>
+        <div class="settings-body">
+            <div class="settings-section">
+                <h4>Appearance</h4>
+                <div class="setting-item">
+                    <label>Dark Mode</label>
+                    <div class="theme-toggle" style="margin: 0;">
+                        <input type="checkbox" id="themeToggleSettings" onchange="toggleTheme()">
+                        <label for="themeToggleSettings" class="theme-toggle-slider">
+                            <i class="fas fa-sun"></i>
+                            <i class="fas fa-moon"></i>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label>Primary Color</label>
+                    <div class="color-option">
+                        <div class="color-preview primary" onclick="changePrimaryColor('#e67e22')"></div>
+                        <div class="color-preview primary-alt" onclick="changePrimaryColor('#3498db')"></div>
+                        <div class="color-preview primary-alt2" onclick="changePrimaryColor('#27ae60')"></div>
+                        <div class="color-preview primary-alt3" onclick="changePrimaryColor('#9b59b6')"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h4>Preferences</h4>
+                <div class="setting-item">
+                    <label>Notifications</label>
+                    <select id="notificationSettings">
+                        <option value="all">All Notifications</option>
+                        <option value="important">Important Only</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Language</label>
+                    <select id="languageSettings">
+                        <option value="en">English</option>
+                        <option value="sw">Kiswahili</option>
+                    </select>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h4>Data Management</h4>
+                <button class="reset-btn" onclick="resetSettings()"><i class="fas fa-undo"></i> Reset All Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to <span>Terrazzo Champions</span></h1>
+                <p>Together we save, together we grow. Join our community of financial champions in Eldoret today!</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary" id="heroRegisterBtn">Become a Member</a>
+                    <a href="#about" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+
+
+
+            <!-- Motivation Card -->
+<div class="motivation-card">
+    <button class="quote-refresh" onclick="refreshQuote()" title="New Quote">
+        <i class="fas fa-sync-alt"></i>
+    </button>
+    <i class="fas fa-quote-left"></i>
+    <p id="dailyQuote">"The secret to getting ahead is getting started."</p>
+    <small>- Mark Twain</small>
+</div>
+
+
+            <div class="hero-stats">
+                <div class="stat-item"><h3 id="totalMembers">10+</h3><p>Active Members</p></div>
+                <div class="stat-item"><h3>2.5M+</h3><p>Total Savings</p></div>
+                <div class="stat-item"><h3>1.2M+</h3><p>Loans Disbursed</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About <span>Us</span></h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>We Are Terrazzo Champions</h3>
+                    <p>Terrazzo Champions is a community-based investment group (Chama) based in Eldoret, dedicated to helping members achieve their financial goals through collective saving and investment.</p>
+                    <p>Founded in 2025, we've grown to become one of the most trusted Chamas in the Rift Valley region, with a proven track record of successful investments and member satisfaction.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle"></i> Transparent Operations</li>
+                        <li><i class="fas fa-check-circle"></i> Regular Monthly Meetings in Eldoret</li>
+                        <li><i class="fas fa-check-circle"></i> Profitable Investments</li>
+                        <li><i class="fas fa-check-circle"></i> Member Support & Welfare</li>
+                        <li><i class="fas fa-check-circle"></i> Quick Loan Processing</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <svg width="100%" height="300" viewBox="0 0 400 300" style="background: var(--primary-color); border-radius: 10px;">
+                        <text x="50" y="150" fill="white" font-size="24">Terrazzo Champions</text>
+                        <text x="50" y="180" fill="white" font-size="16">Eldoret, Kenya</text>
+                        <text x="50" y="210" fill="white" font-size="14">Building Wealth Together</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our <span>Services</span></h2>
+            <div class="services-grid">
+                <div class="service-card"><i class="fas fa-piggy-bank"></i><h3>Monthly Contributions</h3><p>Regular monthly savings of KES 5,000 to build your investment portfolio.</p></div>
+                <div class="service-card"><i class="fas fa-chart-line"></i><h3>Investment Opportunities</h3><p>Collective investments in real estate, stocks, and businesses in Eldoret.</p></div>
+                <div class="service-card"><i class="fas fa-hand-holding-usd"></i><h3>Loans & Advances</h3><p>Access affordable loans from our chama at competitive rates from 5% interest.</p></div>
+                <div class="service-card"><i class="fas fa-calendar-check"></i><h3>Monthly Meetings</h3><p>Regular meetings every last Saturday of the month in Eldoret town.</p></div>
+                <div class="service-card"><i class="fas fa-graduation-cap"></i><h3>Financial Education</h3><p>Workshops and training on financial literacy and wealth creation.</p></div>
+                <div class="service-card"><i class="fas fa-handshake"></i><h3>Welfare Support</h3><p>Emergency support and welfare for members and their families.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="loans" class="loans">
+        <div class="container">
+            <h2 class="section-title">Loan <span>Products</span></h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Flexible loan options tailored to meet your financial needs</p>
+            <div class="loans-grid">
+                <div class="loan-card">
+                    <div class="loan-header"><i class="fas fa-rocket"></i><h3>Emergency Loan</h3><div class="loan-amount">KES 5K - Unlimited</div></div>
+                    <div class="loan-interest">Interest Rate: 5% per month</div>
+                    <ul class="loan-features"><li><i class="fas fa-check"></i> Same-day approval</li><li><i class="fas fa-check"></i> No collateral required</li><li><i class="fas fa-check"></i> Flexible repayment</li><li><i class="fas fa-check"></i> Minimum 3 months membership</li></ul>
+                    <a href="#apply-loan" class="btn-loan" onclick="showLoanApplication('Emergency Loan')">Apply Now</a>
+                </div>
+                <div class="loan-card popular">
+                    <div class="loan-header"><i class="fas fa-briefcase"></i><h3>Business Loan</h3><div class="loan-amount">KES 50K - Unlimited</div></div>
+                    <div class="loan-interest">Interest Rate: 8% per month</div>
+                    <ul class="loan-features"><li><i class="fas fa-check"></i> 24-48 hour approval</li><li><i class="fas fa-check"></i> Business plan required</li><li><i class="fas fa-check"></i> Flexible repayment</li><li><i class="fas fa-check"></i> Minimum 6 months membership</li></ul>
+                    <a href="#apply-loan" class="btn-loan" onclick="showLoanApplication('Business Loan')">Apply Now</a>
+                </div>
+                <div class="loan-card">
+                    <div class="loan-header"><i class="fas fa-home"></i><h3>Development Loan</h3><div class="loan-amount">KES 100K - Unlimited</div></div>
+                    <div class="loan-interest">Interest Rate: 10% per month</div>
+                    <ul class="loan-features"><li><i class="fas fa-check"></i> 3-5 days processing</li><li><i class="fas fa-check"></i> Asset financing</li><li><i class="fas fa-check"></i> Flexible repayment</li><li><i class="fas fa-check"></i> Minimum 12 months membership</li></ul>
+                    <a href="#apply-loan" class="btn-loan" onclick="showLoanApplication('Development Loan')">Apply Now</a>
+                </div>
+            </div>
+
+            <!-- UPDATED LOAN CALCULATOR SECTION - FIXED -->
+            <div class="loan-calculator">
+                <div class="calculator-title"><h3>Loan Calculator</h3><p>Calculate your estimated monthly payments</p></div>
+                <div class="calculator-grid">
+                    <div class="calculator-inputs">
+                        <div class="form-group">
+                            <label>Loan Amount (KES)</label>
+                            <input type="range" id="loanAmount" min="100" max="10000000" step="1000" value="100000" oninput="updateCalculatorFromRange()">
+                            <input type="number" id="loanAmountInput" value="100000" oninput="updateCalculator()" style="margin-top: 10px;">
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Type</label>
+                            <select id="loanType" onchange="updateCalculator()">
+                                <option value="5">Emergency Loan (5% interest)</option>
+                                <option value="8" selected>Business Loan (8% interest)</option>
+                                <option value="10">Development Loan (10% interest)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Repayment Period (Months)</label>
+                            <input type="range" id="loanPeriod" min="1" max="24" value="6" oninput="updateCalculatorFromRange()">
+                            <input type="number" id="loanPeriodInput" value="6" min="1" max="24" oninput="updateCalculator()" style="margin-top: 10px;">
+                        </div>
+                    </div>
+                    <div class="calculator-results" id="calculatorResults">
+                        <div class="result-item"><span>Loan Amount:</span><span id="displayLoanAmount">KES 100,000</span></div>
+                        <div class="result-item"><span>Interest Rate:</span><span id="displayInterestRate">8%</span></div>
+                        <div class="result-item"><span>Monthly Interest:</span><span id="displayMonthlyInterest">KES 8,000</span></div>
+                        <div class="result-item"><span>Total Interest:</span><span id="displayTotalInterest">KES 48,000</span></div>
+                        <div class="result-item"><span>Monthly Payment:</span><span id="displayMonthlyPayment">KES 24,667</span></div>
+                        <div class="result-total" id="displayTotalPayment">Total: KES 148,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="apply-loan" class="loan-application">
+        <div class="container">
+            <h2 class="section-title">Apply for a <span>Loan</span></h2>
+            <form class="application-form" id="loanApplicationForm" onsubmit="event.preventDefault(); submitLoanApplication();">
+                <div class="form-row"><div class="form-group"><label>Full Name *</label><input type="text" id="loan_full_name" required placeholder="Enter your full name"></div><div class="form-group"><label>Phone Number *</label><input type="tel" id="loan_phone" required placeholder="0707338698" value="0707338698"></div></div>
+                <div class="form-row"><div class="form-group"><label>Email Address</label><input type="email" id="loan_email" placeholder="info@terrazzochampions.co.ke" value="info@terrazzochampions.co.ke"></div><div class="form-group"><label>Location *</label><input type="text" id="loan_location" required placeholder="Eldoret" value="Eldoret"></div></div>
+                <div class="form-row"><div class="form-group"><label>Loan Type *</label><select id="loan_type" required onchange="updateLoanDetails()"><option value="">Select Loan Type</option><option value="Emergency">Emergency Loan (5% interest)</option><option value="Business" selected>Business Loan (8% interest)</option><option value="Development">Development Loan (10% interest)</option></select></div>
+                <div class="form-group"><label>Loan Amount (KES) *</label><input type="number" id="loan_amount" required min="100" value="100000" placeholder="Enter amount"></div></div>
+                <div class="form-row"><div class="form-group"><label>Repayment Period (Months) *</label><select id="repayment_period" required><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6" selected>6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option></select></div>
+                <div class="form-group"><label>Purpose of Loan *</label><select id="loan_purpose" required><option value="">Select Purpose</option><option value="Business">Business</option><option value="Emergency">Emergency</option><option value="Education">Education</option><option value="Agriculture">Agriculture</option><option value="Development">Development</option><option value="Other">Other</option></select></div></div>
+                <div class="form-group"><label>Additional Information</label><textarea id="loan_additional" rows="4" placeholder="Tell us more about your loan needs..."></textarea></div>
+                <div class="form-group"><label><input type="checkbox" required> I confirm that I am a member of Terrazzo Champions and agree to the loan terms and conditions</label></div>
+                <button type="submit">Submit Loan Application</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="members" class="members-section">
+        <div class="container">
+            <h2 class="section-title">Member <span>Management</span></h2>
+            <div class="members-grid">
+                <div class="member-form-container">
+                    <h3><i class="fas fa-user-plus"></i> Register New Member</h3>
+                    <form class="member-form" id="memberRegistrationForm" onsubmit="event.preventDefault(); registerNewMember();">
+                        <div class="form-group"><label>Full Name *</label><input type="text" id="member_name" required placeholder="Enter full name"></div>
+                        <div class="form-group"><label>Phone Number *</label><input type="tel" id="member_phone" required placeholder="0707338698" value="0707338698"></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" id="member_email" placeholder="member@example.com"></div>
+                        <div class="form-group"><label>Location</label><input type="text" id="member_location" placeholder="Eldoret" value="Eldoret"></div>
+                        <div class="form-group"><label>Member Type</label><select id="member_type"><option value="Regular">Regular Member</option><option value="Premium">Premium Member</option><option value="Honorary">Honorary Member</option></select></div>
+                        <div class="form-group"><label>Password *</label><input type="password" id="member_password" required placeholder="Enter password"></div>
+                        <div class="form-group"><label>Confirm Password *</label><input type="password" id="member_confirm_password" required placeholder="Confirm password"></div>
+                        <button type="submit"><i class="fas fa-save"></i> Register Member</button>
+                    </form>
+                </div>
+                <div class="members-list-container">
+                    <h3><span><i class="fas fa-users"></i> Registered Members</span><span class="member-count" id="memberCount">0</span></h3>
+                    <div class="search-box"><input type="text" id="searchMember" placeholder="Search by name or phone..."><button onclick="searchMembers()"><i class="fas fa-search"></i> Search</button></div>
+                    <div class="table-container"><table class="members-table"><thead> <th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Location</th><th>Type</th><th>Status</th><th>Actions</th> </thead><tbody id="membersTableBody"> <td colspan="8" style="text-align: center;">Loading members... </tbody> </table></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="loan-status">
+        <div class="container">
+            <h2 class="section-title">Loan <span>Status</span></h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Track your loan application status</p>
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>My Loan Applications</h3>
+                    <div class="table-actions">
+                        <select id="loanStatusFilter" onchange="filterLoanStatus()">
+                            <option value="all">All Loans</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Active">Active</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr><th>Loan ID</th><th>Member Name</th><th>Loan Type</th><th>Amount</th><th>Interest Rate</th><th>Period</th><th>Monthly Payment</th><th>Application Date</th><th>Status</th><th>Action</th> </thead>
+                    <tbody id="loanStatusTableBody">
+                        <tr><td colspan="10" style="text-align: center;">Please login to view your loans</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="bylaws" class="bylaws">
+        <div class="container">
+            <h2 class="section-title">Group <span>By-Laws</span></h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Constitution and regulations governing Terrazzo Champions</p>
+            <div class="bylaws-grid">
+                <div class="bylaw-card"><div class="bylaw-icon"><i class="fas fa-eye"></i></div><h3>Vision & Mission</h3><div class="bylaw-content"><p><strong>Vision:</strong> To ensure the well-being of all members during times of joy, investments, sickness, accidents, and death.</p><p><strong>Mission:</strong> To uplift and improve members' standard of living by investing in long-term investments.</p><p class="note">We are non-political</p></div></div>
+                <div class="bylaw-card"><div class="bylaw-icon"><i class="fas fa-gavel"></i></div><h3>Discipline & Penalties</h3><div class="bylaw-content"><ul class="bylaw-list"><li><i class="fas fa-fist-raised"></i> Fighting: <strong>KES 300</strong> fine</li><li><i class="fas fa-comment-slash"></i> Harassing members: <strong>KES 300</strong> fine</li><li><i class="fas fa-bell-slash"></i> Causing troubles: <strong>KES 300</strong> fine</li><li><i class="fas fa-clock"></i> Late comers: <strong>KES 50</strong> fine</li><li><i class="fas fa-user-slash"></i> Absentees: <strong>KES 100</strong> fine</li><li><i class="fas fa-phone-slash"></i> Phone ringing during meeting: <strong>KES 50</strong> fine</li></ul><p class="warning">⚠️ Members warned more than three times shall be expelled from the Group.</p></div></div>
+                <div class="bylaw-card"><div class="bylaw-icon"><i class="fas fa-users"></i></div><h3>Meeting Conduct</h3><div class="bylaw-content"><ul class="bylaw-list"><li><i class="fas fa-hand-paper"></i> Raise hand to speak</li><li><i class="fas fa-microphone-alt"></i> Allow speaker to complete points</li><li><i class="fas fa-volume-down"></i> No shouting at speakers</li><li><i class="fas fa-wine-bottle"></i> No drunk members allowed</li><li><i class="fas fa-utensils"></i> No eating unless authorized</li></ul><p class="note">⚠️ Violation attracts <strong>KES 100</strong> penalty</p><p class="meeting-time"><i class="fas fa-calendar-alt"></i> Meetings: Twice a month</p></div></div>
+                <div class="bylaw-card"><div class="bylaw-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Welfare Fund Usage</h3><div class="bylaw-content"><p>Welfare fund shall be used during:</p><ul class="bylaw-list"><li><i class="fas fa-thermometer-half"></i> Sickness</li><li><i class="fas fa-car-crash"></i> Accidents</li><li><i class="fas fa-dove"></i> Funerals</li><li><i class="fas fa-gavel"></i> Arrests</li><li><i class="fas fa-ring"></i> Weddings</li></ul></div></div>
+                <div class="bylaw-card"><div class="bylaw-icon"><i class="fas fa-heart-broken"></i></div><h3>Death Contributions</h3><div class="bylaw-content"><ul class="bylaw-list"><li><i class="fas fa-user"></i> Member</li><li><i class="fas fa-female"></i> Wife of a member</li><li><i class="fas fa-baby"></i> Child of a member</li><li><i class="fas fa-parent"></i> Parent of a member</li></ul></div></div>
+                <div class="bylaw-card"><div class="bylaw-icon"><i class="fas fa-notes-medical"></i></div><h3>Apology & Withdrawal</h3><div class="bylaw-content"><p><strong>Valid Reasons for Apology:</strong></p><ul class="bylaw-list"><li><i class="fas fa-thermometer-half"></i> Sickness</li><li><i class="fas fa-plane"></i> Out of town</li><li><i class="fas fa-graduation-cap"></i> School functions</li><li><i class="fas fa-gavel"></i> Court appearances</li><li><i class="fas fa-hospital"></i> Hospital visits</li></ul><p class="withdrawal"><strong>Withdrawal:</strong> Member must give 3 months' notice and cater for any withdrawal expenses.</p></div></div>
+                <div class="bylaw-card"><div class="bylaw-icon"><i class="fas fa-user-tie"></i></div><h3>Extended Leadership</h3><div class="bylaw-content"><p><strong>Discipline Master Duties:</strong></p><ul class="bylaw-list"><li><i class="fas fa-balance-scale"></i> Maintain law and order during meetings</li><li><i class="fas fa-money-bill-wave"></i> Collection of fines</li><li><i class="fas fa-clipboard-list"></i> Mark register</li></ul></div></div>
+                <div class="bylaw-card"><div class="bylaw-icon"><i class="fas fa-edit"></i></div><h3>Amendment & Defense</h3><div class="bylaw-content"><p><strong>Defense:</strong> Every member has an obligation to respect, uphold, and defend these by-laws.</p><p><strong>Amendment:</strong> By-laws can be amended if the reason is raised, seconded, and voted by <strong>2/3 of members</strong> or simple majority.</p><p class="note">⚠️ Abuse of office by officials attracts fines agreed upon by members.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact <span>Us</span></h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Eldoret Town, along Kenyatta Street, Eldoret, Kenya</p>
+                    <p><i class="fas fa-phone"></i> +254 707 338 698</p>
+                    <p><i class="fas fa-envelope"></i> info@terrazzochampions.co.ke</p>
+                    <p><i class="fas fa-clock"></i> Meeting Days: Every last Saturday of the month, 10:00 AM</p>
+                    <p><i class="fas fa-clock"></i> Office Hours: Mon-Fri, 9:00 AM - 5:00 PM</p>
+                    <div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm" onsubmit="event.preventDefault(); sendMessage();">
+                        <input type="text" id="contact_name" placeholder="Your Name" required>
+                        <input type="email" id="contact_email" placeholder="Your Email" required>
+                        <input type="tel" id="contact_phone" placeholder="Your Phone" value="0707338698">
+                        <input type="text" id="contact_subject" placeholder="Subject">
+                        <textarea id="contact_message" placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.753622471054!2d35.2693!3d0.5143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMzAnNTEuNSJOIDM1wrAxNicxMS4wIkU!5e0!3m2!1sen!2ske!4v1620000000000!5m2!1sen!2ske" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><h3>Terrazzo Champions</h3><p><i class="fas fa-map-marker-alt"></i> Empowering financial growth through collective saving and investment in Eldoret.</p><p><i class="fas fa-phone"></i> 0707 338 698</p><p><i class="fas fa-envelope"></i> info@terrazzochampions.co.ke</p></div>
+                <div class="footer-section"><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#loans">Loans</a></li><li><a href="#members">Members</a></li><li><a href="#bylaws">By-Laws</a></li><li><a href="#contact">Contact</a></li></ul></div>
+                <div class="footer-section"><h3>Loan Products</h3><ul><li><a href="#loans">Emergency Loan</a></li><li><a href="#loans">Business Loan</a></li><li><a href="#loans">Development Loan</a></li><li><a href="#apply-loan">Apply for Loan</a></li></ul></div>
+                <div class="footer-section"><h3>Member Access</h3><ul><li><a href="#login">Member Login</a></li><li><a href="#register">Become a Member</a></li><li><a href="#members">View Members</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 Terrazzo Champions. All rights reserved. | Eldoret, Kenya | Phone: 0707 338 698 | Email: info@terrazzochampions.co.ke</p></div>
+        </div>
+    </footer>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Join Terrazzo Champions</h3><button class="close-btn" onclick="closeModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="registerForm" onsubmit="event.preventDefault(); registerUser();">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="reg_full_name" required placeholder="Enter your full name"></div>
+                    <div class="form-group"><label>Phone Number</label><input type="tel" id="reg_phone" required placeholder="0707338698"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="reg_password" required placeholder="Enter password"></div>
+                    <div class="form-group"><label>Confirm Password</label><input type="password" id="reg_confirm_password" required placeholder="Confirm password"></div>
+                    <button type="submit" class="btn-primary btn-block">Register</button>
+                </form>
+                <div class="modal-footer">Already have an account? <a href="#" onclick="showLoginModal(); return false;">Login here</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Welcome Back!</h3><button class="close-btn" onclick="closeModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="event.preventDefault(); loginUser();">
+                    <div class="form-group"><label>Phone Number</label><input type="tel" id="login_phone" required placeholder="Enter your phone number (e.g., 0707338698)"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="login_password" required placeholder="Enter your password"></div>
+                    <button type="submit" class="btn-primary btn-block">Login</button>
+                </form>
+                <div class="modal-footer">Don't have an account? <a href="#" onclick="showRegisterModal(); return false;">Register here</a></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Functions
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            document.getElementById('themeToggle').checked = newTheme === 'dark';
+            document.getElementById('themeToggleSettings').checked = newTheme === 'dark';
+        }
+
+        function changePrimaryColor(color) {
+            document.documentElement.style.setProperty('--primary-color', color);
+            localStorage.setItem('primaryColor', color);
+        }
+
+        function resetSettings() {
+            if (confirm('Reset all settings to default?')) { localStorage.clear(); location.reload(); }
+        }
+
+        function loadSavedSettings() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+            const savedColor = localStorage.getItem('primaryColor');
+            if (savedColor) document.documentElement.style.setProperty('--primary-color', savedColor);
+        }
+
+        function toggleSettingsPanel() { document.getElementById('settingsPanel').classList.toggle('open'); }
+        function toggleMobileMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = 'alert';
+            notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i> ${message}`;
+            document.body.appendChild(notification);
+            setTimeout(() => { notification.style.animation = 'slideOut 0.3s ease'; setTimeout(() => notification.remove(), 300); }, 3000);
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburgerBtn');
+            if (navLinks && navLinks.classList.contains('active') && !navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('#navLinks a').forEach(link => {
+            link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active'));
+        });
+
+        const API_BASE_URL = '/api';
+        let members = [];
+        let userLoans = [];
+
+        // Modal Functions
+        function showRegisterModal() { document.getElementById('registerModal').style.display = 'flex'; }
+        function showLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeModals() {
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) closeModals();
+            if (event.target.id === 'settingsPanel' && event.target.classList.contains('open')) event.target.classList.remove('open');
+        }
+
+        // Add event listeners for buttons
+        document.getElementById('loginBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginModal();
+        });
+        document.getElementById('registerBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegisterModal();
+        });
+        document.getElementById('heroRegisterBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegisterModal();
+        });
+
+        // ========== UPDATED LOAN CALCULATOR FUNCTIONS - FIXED ==========
+        
+        // Main calculator function - triggered when typing in number inputs
+        function updateCalculator() {
+            // Get values from number inputs (not range sliders)
+            let amount = parseFloat(document.getElementById('loanAmountInput').value);
+            let period = parseInt(document.getElementById('loanPeriodInput').value);
+            const rate = parseFloat(document.getElementById('loanType').value) || 8;
+            
+            // Validate and clamp amount
+            if (isNaN(amount) || amount < 100) {
+                amount = 100;
+                document.getElementById('loanAmountInput').value = amount;
+            }
+            if (amount > 10000000) {
+                amount = 10000000;
+                document.getElementById('loanAmountInput').value = amount;
+            }
+            
+            // Validate and clamp period
+            if (isNaN(period) || period < 1) {
+                period = 1;
+                document.getElementById('loanPeriodInput').value = period;
+            }
+            if (period > 24) {
+                period = 24;
+                document.getElementById('loanPeriodInput').value = period;
+            }
+            
+            // Update range sliders to match number inputs
+            document.getElementById('loanAmount').value = amount;
+            document.getElementById('loanPeriod').value = period;
+            
+            // Calculate loan details
+            const monthlyInterest = (amount * rate) / 100;
+            const totalInterest = monthlyInterest * period;
+            const totalPayment = amount + totalInterest;
+            const monthlyPayment = totalPayment / period;
+            
+            // Update display
+            document.getElementById('displayLoanAmount').textContent = 'KES ' + amount.toLocaleString();
+            document.getElementById('displayInterestRate').textContent = rate + '%';
+            document.getElementById('displayMonthlyInterest').textContent = 'KES ' + monthlyInterest.toLocaleString();
+            document.getElementById('displayTotalInterest').textContent = 'KES ' + totalInterest.toLocaleString();
+            document.getElementById('displayMonthlyPayment').textContent = 'KES ' + Math.round(monthlyPayment).toLocaleString();
+            document.getElementById('displayTotalPayment').innerHTML = 'Total: KES ' + Math.round(totalPayment).toLocaleString();
+        }
+        
+        // Helper function for range slider updates
+        function updateCalculatorFromRange() {
+            const amount = parseFloat(document.getElementById('loanAmount').value);
+            const period = parseInt(document.getElementById('loanPeriod').value);
+            
+            document.getElementById('loanAmountInput').value = amount;
+            document.getElementById('loanPeriodInput').value = period;
+            
+            updateCalculator();
+        }
+
+        function showLoanApplication(loanType) {
+            document.getElementById('apply-loan').scrollIntoView({ behavior: 'smooth' });
+            const select = document.getElementById('loan_type');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].text.includes(loanType)) { select.selectedIndex = i; break; }
+            }
+        }
+
+        function updateLoanDetails() {
+            const loanType = document.getElementById('loan_type').value;
+            const amountField = document.getElementById('loan_amount');
+            amountField.min = 100;
+            amountField.max = 10000000;
+        }
+
+        async function submitLoanApplication() {
+            const data = { 
+                full_name: document.getElementById('loan_full_name').value, 
+                phone: document.getElementById('loan_phone').value, 
+                email: document.getElementById('loan_email').value, 
+                location: document.getElementById('loan_location').value, 
+                loan_type: document.getElementById('loan_type').value, 
+                amount: document.getElementById('loan_amount').value, 
+                repayment_period: document.getElementById('repayment_period').value, 
+                purpose: document.getElementById('loan_purpose').value, 
+                additional_info: document.getElementById('loan_additional').value 
+            };
+            
+            if (!data.full_name || !data.phone || !data.loan_type || !data.amount || !data.repayment_period || !data.purpose) {
+                return alert('Please fill all required fields');
+            }
+            
+            const token = localStorage.getItem('auth_token');
+            if (!token) {
+                alert('Please login first to apply for a loan');
+                showLoginModal();
+                return;
+            }
+            
+            try {
+                const res = await fetch(`${API_BASE_URL}/loans`, { 
+                    method: 'POST', 
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }, 
+                    body: JSON.stringify(data) 
+                });
+                const result = await res.json();
+                if (result.success) { 
+                    alert('Loan application submitted successfully!'); 
+                    document.getElementById('loanApplicationForm').reset();
+                    await loadUserLoans();
+                } else {
+                    alert('Error: ' + (result.message || 'Submission failed'));
+                }
+            } catch (error) { 
+                alert('Failed to submit loan application. Please try again.'); 
+            }
+        }
+
+        async function sendMessage() {
+            const data = { name: document.getElementById('contact_name').value, email: document.getElementById('contact_email').value, phone: document.getElementById('contact_phone').value, subject: document.getElementById('contact_subject').value, message: document.getElementById('contact_message').value };
+            if (!data.name || !data.email || !data.message) return alert('Please fill all required fields');
+            try {
+                const res = await fetch(`${API_BASE_URL}/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                const result = await res.json();
+                if (result.success) { alert('Thank you for your message!'); document.getElementById('contactForm').reset(); }
+                else alert('Error: ' + result.message);
+            } catch (error) { alert('Failed to send message'); }
+        }
+
+        async function loadMembers() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/members`);
+                const result = await res.json();
+                if (result.success && result.data) {
+                    members = result.data;
+                    displayMembers();
+                } else {
+                    showFallbackMembers();
+                }
+            } catch (error) {
+                showFallbackMembers();
+            }
+        }
+
+        function showFallbackMembers() {
+            members = [
+                { id: 1, member_id: "TC001", full_name: "John Kimani", phone: "0722123456", email: "john.kimani@example.com", location: "Eldoret", member_type: "Premium", status: "Active", join_date: "2024-01-15" },
+                { id: 2, member_id: "TC002", full_name: "Mary Wanjiku", phone: "0733123456", email: "mary.wanjiku@example.com", location: "Eldoret", member_type: "Regular", status: "Active", join_date: "2024-01-10" },
+                { id: 3, member_id: "TC003", full_name: "Peter Omondi", phone: "0744123456", email: "peter.omondi@example.com", location: "Eldoret", member_type: "Regular", status: "Active", join_date: "2024-01-05" }
+            ];
+            displayMembers();
+        }
+
+        function displayMembers(filtered = members) {
+            const tbody = document.getElementById('membersTableBody');
+            const count = document.getElementById('memberCount');
+            if (!tbody) return;
+            count.textContent = filtered.length;
+            document.getElementById('totalMembers').textContent = members.length + '+';
+            tbody.innerHTML = '';
+            if (filtered.length === 0) { tbody.innerHTML = '器<td colspan="8" style="text-align: center;">No members found<\/td>器'; return; }
+            filtered.forEach(m => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${m.member_id || 'TC' + String(m.id).padStart(3, '0')}<\/td>
+                    <td>${m.full_name}<\/td>
+                    <td>${m.phone}<\/td>
+                    <td>${m.email || '-'}<\/td>
+                    <td>${m.location || 'Eldoret'}<\/td>
+                    <td>${m.member_type}<\/td>
+                    <td><span class="member-status status-active">${m.status}<\/span><\/td>
+                    <td class="member-actions">
+                        <button onclick="viewMember(${m.id})"><i class="fas fa-eye"><\/i><\/button>
+                        <button onclick="editMember(${m.id})"><i class="fas fa-edit"><\/i><\/button>
+                        <button onclick="deleteMember(${m.id})"><i class="fas fa-trash"><\/i><\/button>
+                    <\/td>
+                `;
+            });
+        }
+
+        function searchMembers() {
+            const term = document.getElementById('searchMember').value.toLowerCase();
+            if (!term) { displayMembers(); return; }
+            displayMembers(members.filter(m => m.full_name.toLowerCase().includes(term) || m.phone.includes(term)));
+        }
+
+        async function viewMember(id) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/members/${id}`);
+                const result = await res.json();
+                if (result.success && result.data) {
+                    const m = result.data;
+                    alert(`Member Details:\nName: ${m.full_name}\nPhone: ${m.phone}\nEmail: ${m.email || '-'}\nLocation: ${m.location}\nType: ${m.member_type}\nStatus: ${m.status}\nJoin Date: ${new Date(m.join_date).toLocaleDateString()}\nContributions: KES ${m.total_contributions || 0}`);
+                } else {
+                    const m = members.find(m => m.id === id);
+                    if (m) alert(`Member Details:\nName: ${m.full_name}\nPhone: ${m.phone}\nEmail: ${m.email || '-'}\nLocation: ${m.location}\nType: ${m.member_type}\nStatus: ${m.status}\nJoin Date: ${new Date(m.join_date).toLocaleDateString()}`);
+                }
+            } catch (error) {
+                const m = members.find(m => m.id === id);
+                if (m) alert(`Member Details:\nName: ${m.full_name}\nPhone: ${m.phone}\nEmail: ${m.email || '-'}\nLocation: ${m.location}\nType: ${m.member_type}\nStatus: ${m.status}\nJoin Date: ${new Date(m.join_date).toLocaleDateString()}`);
+            }
+        }
+
+        function editMember(id) {
+            const m = members.find(m => m.id === id);
+            if (m) {
+                document.getElementById('member_name').value = m.full_name;
+                document.getElementById('member_phone').value = m.phone;
+                document.getElementById('member_email').value = m.email || '';
+                document.getElementById('member_location').value = m.location || 'Eldoret';
+                document.getElementById('member_type').value = m.member_type;
+                document.getElementById('members').scrollIntoView({ behavior: 'smooth' });
+                alert('Edit the details and click Register Member to save.');
+            }
+        }
+
+        async function deleteMember(id) {
+            if (!confirm('Delete this member?')) return;
+            try {
+                const token = localStorage.getItem('auth_token');
+                const res = await fetch(`${API_BASE_URL}/members/${id}`, { method: 'DELETE', headers: { 'Authorization': token ? `Bearer ${token}` : '' } });
+                const result = await res.json();
+                if (result.success) { 
+                    await loadMembers(); 
+                    showNotification('Member deleted', 'success'); 
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) { 
+                members = members.filter(m => m.id !== id); 
+                displayMembers(); 
+                showNotification('Member deleted', 'success'); 
+            }
+        }
+
+        async function registerNewMember() {
+            const data = { 
+                full_name: document.getElementById('member_name').value, 
+                phone: document.getElementById('member_phone').value, 
+                email: document.getElementById('member_email').value, 
+                location: document.getElementById('member_location').value, 
+                member_type: document.getElementById('member_type').value, 
+                password: document.getElementById('member_password').value, 
+                confirm: document.getElementById('member_confirm_password').value 
+            };
+            
+            if (!data.full_name || !data.phone || !data.password) return alert('Fill all required fields');
+            if (data.password !== data.confirm) return alert('Passwords do not match');
+            if (data.password.length < 6) return alert('Password must be at least 6 characters');
+            if (!data.phone.match(/^(07|01)\d{8}$/)) return alert('Enter valid Kenyan phone number');
+            
+            try {
+                const res = await fetch(`${API_BASE_URL}/auth/register`, { 
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json' }, 
+                    body: JSON.stringify({ 
+                        full_name: data.full_name, 
+                        phone: data.phone, 
+                        email: data.email, 
+                        password: data.password, 
+                        location: data.location || 'Eldoret', 
+                        member_type: data.member_type || 'Regular' 
+                    }) 
+                });
+                const result = await res.json();
+                if (result.success) {
+                    alert('Member registered successfully!');
+                    document.getElementById('memberRegistrationForm').reset();
+                    document.getElementById('member_phone').value = '0707338698';
+                    document.getElementById('member_location').value = 'Eldoret';
+                    await loadMembers();
+                    showNotification('New member added!', 'success');
+                } else {
+                    alert('Error: ' + (result.message || 'Registration failed'));
+                }
+            } catch (error) { 
+                alert('Registration failed. Please try again.'); 
+            }
+        }
+
+        async function registerUser() {
+            const fullName = document.getElementById('reg_full_name').value;
+            const phone = document.getElementById('reg_phone').value;
+            const password = document.getElementById('reg_password').value;
+            const confirmPassword = document.getElementById('reg_confirm_password').value;
+            
+            if (!fullName || !phone || !password) {
+                alert('Please fill all required fields');
+                return;
+            }
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            if (!phone.match(/^(07|01)\d{8}$/)) {
+                alert('Please enter a valid Kenyan phone number (e.g., 0707338698)');
+                return;
+            }
+            
+            try {
+                const res = await fetch(`${API_BASE_URL}/auth/register`, { 
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json' }, 
+                    body: JSON.stringify({ 
+                        full_name: fullName, 
+                        phone: phone, 
+                        password: password, 
+                        location: 'Eldoret', 
+                        member_type: 'Regular' 
+                    }) 
+                });
+                const result = await res.json();
+                if (result.success) {
+                    alert('Registration successful! You can now login with your phone number.');
+                    closeModals();
+                    showLoginModal();
+                    document.getElementById('reg_full_name').value = '';
+                    document.getElementById('reg_phone').value = '0707338698';
+                    document.getElementById('reg_password').value = '';
+                    document.getElementById('reg_confirm_password').value = '';
+                    await loadMembers();
+                } else {
+                    alert('Error: ' + (result.message || 'Registration failed'));
+                }
+            } catch (error) { 
+                alert('Registration failed. Please try again.'); 
+            }
+        }
+
+        async function loadUserLoans() {
+            const token = localStorage.getItem('auth_token');
+            if (!token) {
+                const tbody = document.getElementById('loanStatusTableBody');
+                if (tbody) { tbody.innerHTML = '器<td colspan="10" style="text-align: center;">Please login to view your loans<\/td>器'; }
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/loans/my-loans`, {
+                    method: 'GET',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const result = await response.json();
+                if (result.success) {
+                    userLoans = result.data || [];
+                    displayUserLoans();
+                }
+            } catch (error) {
+                console.error('Error loading loans:', error);
+            }
+        }
+
+        function displayUserLoans(filteredLoans = null) {
+            const tbody = document.getElementById('loanStatusTableBody');
+            if (!tbody) return;
+            const loansToShow = filteredLoans || userLoans;
+            if (!loansToShow || loansToShow.length === 0) {
+                tbody.innerHTML = '器<td colspan="10" style="text-align: center;">No loan applications found<\/td>器';
+                return;
+            }
+            tbody.innerHTML = '';
+            loansToShow.forEach(loan => {
+                const statusClass = getStatusClass(loan.status);
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${loan.loan_id || 'N/A'}<\/td>
+                        <td><strong>${loan.full_name || loan.member_name || 'N/A'}<\/strong><\/td>
+                        <td>${loan.loan_type || 'N/A'}<\/td>
+                        <td>KES ${parseFloat(loan.amount || 0).toLocaleString()}<\/td>
+                        <td>${loan.interest_rate || 0}%<\/td>
+                        <td>${loan.repayment_period || 0}<\/td>
+                        <td>KES ${parseFloat(loan.monthly_payment || 0).toLocaleString()}<\/td>
+                        <td>${loan.application_date ? new Date(loan.application_date).toLocaleDateString() : 'N/A'}<\/td>
+                        <td><span class="status-badge ${statusClass}">${loan.status || 'Pending'}<\/span><\/td>
+                        <td><button class="action-btn view" onclick="viewLoanDetails('${loan.loan_id}')"><i class="fas fa-eye"><\/i> View<\/button><\/td>
+                    <\/tr>
+                `;
+            });
+        }
+
+        function filterLoanStatus() {
+            const filter = document.getElementById('loanStatusFilter').value;
+            if (filter === 'all') { displayUserLoans(userLoans); }
+            else { displayUserLoans(userLoans.filter(loan => loan.status === filter)); }
+        }
+
+        function getStatusClass(status) {
+            switch(status) {
+                case 'Approved': return 'approved';
+                case 'Pending': return 'pending';
+                case 'Active': return 'active';
+                case 'Completed': return 'completed';
+                case 'Rejected': return 'rejected';
+                default: return 'pending';
+            }
+        }
+
+        function viewLoanDetails(loanId) {
+            const loan = userLoans.find(l => l.loan_id === loanId);
+            if (loan) {
+                alert(`Loan Details:\nLoan ID: ${loan.loan_id}\nMember Name: ${loan.full_name}\nType: ${loan.loan_type}\nAmount: KES ${parseFloat(loan.amount).toLocaleString()}\nInterest Rate: ${loan.interest_rate}%\nRepayment Period: ${loan.repayment_period} months\nMonthly Payment: KES ${parseFloat(loan.monthly_payment || 0).toLocaleString()}\nTotal Payment: KES ${parseFloat(loan.total_payment || 0).toLocaleString()}\nStatus: ${loan.status}\nApplication Date: ${new Date(loan.application_date).toLocaleDateString()}\nPurpose: ${loan.purpose || 'N/A'}`);
+            } else {
+                alert('Loan details not available');
+            }
+        }
+
+        // ==================== UPDATED LOGIN FUNCTION WITH ADMIN REDIRECT ====================
+        async function loginUser() {
+            const phone = document.getElementById('login_phone').value;
+            const password = document.getElementById('login_password').value;
+            
+            if (!phone || !password) return alert('Enter phone number and password');
+            if (!phone.match(/^(07|01)\d{8}$/)) return alert('Enter valid Kenyan phone number');
+            
+            try {
+                console.log('🔐 Login attempt with phone:', phone);
+                const res = await fetch(`${API_BASE_URL}/auth/login`, { 
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json' }, 
+                    body: JSON.stringify({ email: phone, password }) 
+                });
+                const result = await res.json();
+                console.log('🔐 Login result:', result);
+                
+                if (result.success) {
+                    alert('Login successful!');
+                    if (result.data?.token) {
+                        localStorage.setItem('auth_token', result.data.token);
+                        localStorage.setItem('user', JSON.stringify(result.data.member));
+                        
+                        // Show admin link if user is admin
+                        if (result.data.member.member_type === 'Premium') {
+                            document.getElementById('adminNavLink').style.display = 'block';
+                        }
+                    }
+                    document.getElementById('login_phone').value = '';
+                    document.getElementById('login_password').value = '';
+                    closeModals();
+                    showNotification('Welcome back!', 'success');
+                    
+                    await loadMembers();
+                    await loadUserLoans();
+                    
+                    // Redirect admin to admin dashboard
+                    if (result.data.member.member_type === 'Premium') {
+                        window.location.href = '/admin.html';
+                    }
+                } else {
+                    alert('Error: ' + (result.message || 'Login failed'));
+                }
+            } catch (error) { 
+                console.error('❌ Login error:', error);
+                alert('Login failed. Please try again.'); 
+            }
+        }
+
+        const pwd = document.getElementById('reg_password');
+        const confirm = document.getElementById('reg_confirm_password');
+        if (pwd && confirm) confirm.addEventListener('input', () => { confirm.style.borderColor = pwd.value !== confirm.value ? 'red' : '#27ae60'; });
+
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            let current = '';
+            sections.forEach(section => { if (pageYOffset >= section.offsetTop - 200) current = section.getAttribute('id'); });
+            navLinks.forEach(link => { link.classList.remove('active'); if (link.getAttribute('href') === `#${current}`) link.classList.add('active'); });
+        });
+
+        // Check if user is already logged in on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Terrazzo Champions website loaded');
+            console.log('🔗 API URL:', API_BASE_URL);
+            updateCalculator(); // Initialize calculator with default values
+            loadMembers();
+            loadSavedSettings();
+            
+            // Check if user is already logged in
+            const user = localStorage.getItem('user');
+            if (user) {
+                const userData = JSON.parse(user);
+                if (userData.member_type === 'Premium') {
+                    document.getElementById('adminNavLink').style.display = 'block';
+                }
+            }
+            
+            fetch(`${API_BASE_URL}/test`)
+                .then(res => res.json())
+                .then(data => console.log('✅ API test:', data))
+                .catch(err => console.error('❌ API test failed:', err));
+        });
+
+        // ========== MOTIVATION QUOTES ==========
+
+const quotes = [
+    { text: "The secret to getting ahead is getting started.", author: "Mark Twain" },
+    { text: "Save money and money will save you.", author: "African Proverb" },
+    { text: "A penny saved is a penny earned.", author: "Benjamin Franklin" },
+    { text: "Financial freedom is available to those who learn about it and work for it.", author: "Robert Kiyosaki" },
+    { text: "Don't tell me where your priorities are. Show me where you spend your money.", author: "Unknown" },
+    { text: "The habit of saving is itself an education.", author: "John D. Rockefeller" },
+    { text: "Wealth is not about having a lot of money; it's about having a lot of options.", author: "Chris Rock" },
+    { text: "The best time to start saving was yesterday. The next best time is today.", author: "Unknown" },
+    { text: "Small savings, when multiplied over time, create extraordinary wealth.", author: "Unknown" },
+    { text: "Your future self will thank you for the sacrifices you make today.", author: "Unknown" },
+    { text: "It's not about how much money you make, but how much you keep.", author: "Unknown" },
+    { text: "The journey of a thousand miles begins with a single step.", author: "Lao Tzu" },
+    { text: "Together we save, together we grow.", author: "Terrazzo Champions" },
+    { text: "Unity is strength. When there is teamwork and collaboration, wonderful things can be achieved.", author: "Mattie Stepanek" },
+    { text: "The best investment you can make is in yourself and your community.", author: "Unknown" }
+];
+
+// Get today's quote (based on date, so same quote all day for all users)
+function getTodaysQuote() {
+    const today = new Date().toDateString();
+    const storedDate = localStorage.getItem('quoteDate');
+    let quoteIndex = localStorage.getItem('quoteIndex');
+    
+    // If it's a new day or no stored quote, get new random quote
+    if (storedDate !== today || quoteIndex === null) {
+        quoteIndex = Math.floor(Math.random() * quotes.length);
+        localStorage.setItem('quoteDate', today);
+        localStorage.setItem('quoteIndex', quoteIndex);
+    }
+    
+    return quotes[quoteIndex];
+}
+
+// Update the quote display
+function updateDailyQuote() {
+    const quote = getTodaysQuote();
+    const quoteElement = document.getElementById('dailyQuote');
+    const authorElement = document.querySelector('.motivation-card small');
+    
+    if (quoteElement) {
+        quoteElement.textContent = `"${quote.text}"`;
+    }
+    if (authorElement) {
+        authorElement.innerHTML = `- ${quote.author}`;
+    }
+}
+
+// Manual refresh for new quote (user can click refresh button)
+function refreshQuote() {
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    const quote = quotes[randomIndex];
+    const quoteElement = document.getElementById('dailyQuote');
+    const authorElement = document.querySelector('.motivation-card small');
+    
+    if (quoteElement) {
+        quoteElement.style.animation = 'none';
+        quoteElement.offsetHeight; // Trigger reflow
+        quoteElement.style.animation = 'fadeIn 0.5s ease';
+        quoteElement.textContent = `"${quote.text}"`;
+    }
+    if (authorElement) {
+        authorElement.innerHTML = `- ${quote.author}`;
+    }
+    
+    showNotification('✨ New inspiration for you!', 'success');
+}
+
+// Call this when page loads
+function initMotivationCard() {
+    updateDailyQuote();
+    
+    // Optional: Change quote every 24 hours automatically
+    const now = new Date();
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setHours(0, 0, 0, 0);
+    const timeUntilMidnight = tomorrow - now;
+    
+    setTimeout(() => {
+        updateDailyQuote();
+        // Then run every 24 hours
+        setInterval(updateDailyQuote, 86400000);
+    }, timeUntilMidnight);
+}
+    </script>
+</body>
+</html>

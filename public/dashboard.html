@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terrazzo Champions - My Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f2f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo h2 { font-size: 1.5rem; color: #333; }
+        .logo span { color: #e67e22; }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .nav-links a:hover { color: #e67e22; }
+        .back-home-btn {
+            background: #2c3e50;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-home-btn:hover {
+            background: #e67e22;
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .logout-btn:hover { background: #c0392b; }
+        
+
+        /* Profile Picture Styles - Medium Size */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #2c3e50 0%, #e67e22 100%);
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.profile-picture-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.profile-picture {
+    width: 100%;
+    height: 100%;
+    border-radius: 80%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    background: #f0f0f0;
+}
+
+.default-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e67e22, #f39c12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.upload-overlay {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: #e67e22;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid white;
+}
+
+.upload-overlay i {
+    font-size: 12px;
+}
+
+.upload-overlay:hover {
+    transform: scale(1.1);
+    background: #d35400;
+}
+
+.upload-overlay input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.profile-info h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.profile-info p {
+    margin: 5px 0 0;
+    opacity: 0.9;
+    font-size: 0.8rem;
+}
+
+.remove-photo {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    margin-top: 6px;
+    transition: all 0.3s ease;
+}
+
+.remove-photo:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .profile-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .profile-picture-container {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .default-avatar {
+        font-size: 28px;
+    }
+}
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #2c3e50, #e67e22);
+            border-radius: 10px 10px 0 0;
+        }
+        .modal-header h3 { color: white; margin: 0; }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+        }
+        .modal-body { padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 500; color: #333; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .form-actions { display: flex; gap: 15px; justify-content: flex-end; margin-top: 20px; }
+        .btn-primary {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #d35400; }
+        .btn-secondary {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-secondary:hover { background: #555; }
+        
+        /* Amount Preset Buttons */
+        .amount-presets {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .preset-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .preset-btn:hover { background: #d35400; }
+        
+        /* Contributions Table */
+        .contributions-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #e67e22, #f39c12);
+            border-radius: 10px;
+            color: white;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .summary-card { text-align: center; flex: 1; }
+        .summary-card small { font-size: 0.7rem; opacity: 0.9; display: block; }
+        .summary-card h3 { margin: 5px 0 0; font-size: 1.2rem; }
+        .status-paid {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .transaction-code {
+            font-family: monospace;
+            font-size: 0.7rem;
+            background: #f0f0f0;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+        .contributions-table-container { max-height: 400px; overflow-y: auto; }
+        .contributions-table { width: 100%; border-collapse: collapse; }
+        .contributions-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+        }
+        .contributions-table td { padding: 12px; border-bottom: 1px solid #ddd; }
+        .loading-spinner { text-align: center; padding: 40px; }
+        .empty-state { text-align: center; padding: 40px; color: #666; }
+        
+        /* Dashboard Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: #e67e22;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        .stat-info h3 { font-size: 28px; margin: 0; color: #333; }
+        .stat-info p { color: #666; margin: 0; }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .action-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #2c3e50, #e67e22);
+            padding: 15px 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-header i { font-size: 24px; }
+        .card-header h3 { margin: 0; font-size: 1.1rem; }
+        .card-body { padding: 20px; }
+        .card-body p { color: #666; margin-bottom: 15px; }
+        .action-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .action-btn:hover { background: #d35400; transform: translateY(-2px); }
+        .btn-blue { background: #3498db; }
+        .btn-blue:hover { background: #2980b9; }
+        .btn-green { background: #27ae60; }
+        .btn-green:hover { background: #219a52; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+        
+        .welcome-section { margin-bottom: 30px; }
+        .welcome-section h1 { font-size: 1.8rem; }
+        .welcome-section span { color: #e67e22; }
+        .welcome-section p { color: #666; }
+        
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2c3e50, #e67e22);
+        }
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .login-card h2 { color: #e67e22; margin-bottom: 10px; }
+        .login-card p { color: #666; margin-bottom: 20px; }
+        .login-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .login-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .login-btn:hover { background: #d35400; }
+        
+        .hidden { display: none; }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            min-width: 300px;
+            padding: 15px;
+            background: white;
+            border-left: 4px solid #e67e22;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar .container { flex-direction: column; gap: 15px; }
+            .nav-links { justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .action-grid { grid-template-columns: 1fr; }
+            .profile-section { flex-direction: column; text-align: center; }
+        }
+
+
+
+
+
+
+
+        /* ID Verification Section */
+.verification-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.verification-status {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending-verification {
+    background: #f39c12;
+    color: #fff;
+}
+
+.status-verified {
+    background: #27ae60;
+    color: #fff;
+}
+
+.status-rejected {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.id-preview {
+    max-width: 200px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 2px solid white;
+}
+
+.id-info {
+    display: inline-block;
+    margin-left: 15px;
+    vertical-align: middle;
+}
+
+.upload-id-btn {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.upload-id-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h2>Terrazzo Champions</h2>
+            <p>Login to your personal dashboard</p>
+            <input type="tel" id="loginPhone" class="login-input" placeholder="Phone Number">
+            <input type="password" id="loginPassword" class="login-input" placeholder="Password">
+            <button class="login-btn" onclick="doLogin()">Login</button>
+            <p style="margin-top: 15px; font-size: 12px;">
+                <a href="/index.html" style="color: #e67e22;">← Back to Site</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (Hidden until login) -->
+    <div id="mainDashboard" class="hidden">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h2>Terrazzo<span>Champions</span></h2>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="refreshDashboard(); return false;">Dashboard</a></li>
+                    <li><a href="#" onclick="viewMyContributions(); return false;">My Contributions</a></li>
+                    <li><a href="#" onclick="viewMyLoans(); return false;">My Loans</a></li>
+                    <li><a href="index.html" class="back-home-btn"><i class="fas fa-home"></i> Back to Site</a></li>
+                    <li><button class="logout-btn" onclick="logout();"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                </ul>
+            </div>
+        </nav>
+
+        <section style="padding: 40px 0; min-height: 100vh;">
+            <div class="container">
+                <!-- Profile Picture Section -->
+                <div class="profile-section">
+                    <div class="profile-picture-container">
+                        <div id="profilePictureDisplay">
+                            <div class="default-avatar" id="defaultAvatar">👤</div>
+                        </div>
+                        <div class="upload-overlay" title="Upload profile picture">
+                            <i class="fas fa-camera"></i>
+                            <input type="file" id="profilePictureUpload" accept="image/jpeg,image/png,image/gif,image/webp" onchange="uploadProfilePicture(this)">
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Member</h2>
+                        <p id="profileMemberId">Member ID: Loading...</p>
+                        <button class="remove-photo" onclick="removeProfilePicture()">
+                            <i class="fas fa-trash-alt"></i> Remove Photo
+                        </button>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- ID Verification Section -->
+<div class="verification-card" id="verificationSection">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <div>
+            <i class="fas fa-id-card" style="font-size: 24px; margin-right: 15px;"></i>
+            <strong>ID Verification</strong>
+            <div id="verificationStatusDisplay" style="margin-top: 5px;">
+                <span class="verification-status status-pending-verification">Not Submitted</span>
+            </div>
+        </div>
+        <div>
+            <button class="upload-id-btn" onclick="openIdUploadModal()">
+                <i class="fas fa-upload"></i> Upload ID
+            </button>
+        </div>
+    </div>
+    <div id="idPreviewContainer" style="margin-top: 15px; display: none;">
+        <small>Submitted Document:</small><br>
+        <div id="idPreview"></div>
+    </div>
+</div>
+
+     <!-- ID Upload Modal -->
+<div id="idUploadModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-id-card"></i> Upload ID Document</h3>
+            <button class="close-btn" onclick="closeIdUploadModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="idUploadForm" onsubmit="event.preventDefault(); uploadIdDocument();">
+                <div class="form-group">
+                    <label>ID Type *</label>
+                    <select id="idType" required>
+                        <option value="National_ID">National ID Card</option>
+                        <option value="Passport">Passport</option>
+                        <option value="Driver_License">Driver's License</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Upload Document *</label>
+                    <input type="file" id="idDocument" accept="image/jpeg,image/png,image/gif,image/webp,application/pdf" required>
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        <i class="fas fa-info-circle"></i> Accepted formats: JPG, PNG, GIF, WEBP, PDF (Max 5MB)
+                    </small>
+                </div>
+                <div id="idPreviewImage" style="margin: 15px 0; display: none;">
+                    <img id="previewImg" style="max-width: 100%; border-radius: 10px;">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Submit for Verification</button>
+                    <button type="button" class="btn-secondary" onclick="closeIdUploadModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <h1>Welcome, <span id="memberName">Member</span>!</h1>
+                    <p>Here's your personal financial summary</p>
+                </div>
+                 
+                 <div class="alert-info" style="background: #fff3cd; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+    <i class="fas fa-info-circle"></i>
+    <strong>Important:</strong> Your payment will only reflect after admin verification. 
+    Always keep your M-Pesa confirmation message as proof of payment.Thank you members.
+</div>
+
+
+
+
+
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-piggy-bank"></i></div>
+                        <div class="stat-info">
+                            <h3 id="userTotalContributions">KES 0</h3>
+                            <p>Total Contributions (Approved Only)</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                        <div class="stat-info">
+                            <h3 id="userActiveLoans">0</h3>
+                            <p>Active Loans</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                        <div class="stat-info">
+                            <h3 id="userLoanBalance">KES 0</h3>
+                            <p>Loan Balance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <div class="action-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>💰 My Contributions</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Track your savings and contribution history</p>
+                            <div class="btn-group">
+                                <button class="action-btn" onclick="openContributeModal();">
+                                    <i class="fas fa-plus-circle"></i> Make a Contribution
+                                </button>
+                                <button class="action-btn btn-blue" onclick="viewMyContributions();">
+                                    <i class="fas fa-history"></i> View Payment History
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="card-header">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <h3>🏦 My Loans</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Apply for loans and track your applications</p>
+                            <div class="btn-group">
+                                <button class="action-btn btn-blue" onclick="viewMyLoans();">
+                                    <i class="fas fa-eye"></i> View Loan Status
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="card-header">
+                            <i class="fas fa-user-circle"></i>
+                            <h3>👤 My Profile</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Update your personal information</p>
+                            <button class="action-btn" onclick="openProfileModal();">
+                                <i class="fas fa-edit"></i> Update Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contribute Modal -->
+    <div id="contributeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Make a Contribution</h3>
+                <button class="close-btn" onclick="closeContributeModal();">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="contributeForm" onsubmit="event.preventDefault(); processContribution();">
+                    <div class="form-group">
+                        <label>Amount (KES) *</label>
+                        <input type="number" id="contributeAmount" required min="100" placeholder="Enter amount">
+                    </div>
+                    <div class="amount-presets">
+                        <button type="button" class="preset-btn" onclick="setAmount(1000);">KES 1,000</button>
+                        <button type="button" class="preset-btn" onclick="setAmount(2000);">KES 2,000</button>
+                        <button type="button" class="preset-btn" onclick="setAmount(5000);">KES 5,000</button>
+                        <button type="button" class="preset-btn" onclick="setAmount(10000);">KES 10,000</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Contribution Month *</label>
+                        <input type="month" id="contributeMonth" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method *</label>
+                        <select id="contributeMethod" required>
+                            <option value="M-Pesa">M-Pesa</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Transaction Code (Optional)</label>
+                        <input type="text" id="contributeTransactionCode" placeholder="e.g., MPESA123ABC">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Submit Contribution</button>
+                        <button type="button" class="btn-secondary" onclick="closeContributeModal();">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-edit"></i> Update Profile</h3>
+                <button class="close-btn" onclick="closeProfileModal();">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm" onsubmit="event.preventDefault(); updateProfile();">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="profileFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="profilePhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="profileEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="profileLocation">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                        <button type="button" class="btn-secondary" onclick="closeProfileModal();">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contributions History Modal -->
+    <div id="contributionsModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-history"></i> My Contribution History</h3>
+                <button class="close-btn" onclick="closeContributionsModal();">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="contributions-summary">
+                    <div class="summary-card">
+                        <small>Total Contributions (Approved)</small>
+                        <h3 id="modalTotalContributions">KES 0</h3>
+                    </div>
+                    <div class="summary-card">
+                        <small>Number of Payments</small>
+                        <h3 id="modalTotalCount">0</h3>
+                    </div>
+                </div>
+                <div class="contributions-table-container">
+                    <table class="contributions-table">
+                        <thead>
+                            <tr><th>Date</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="contributionsHistoryBody">
+                            <tr><td colspan="5" class="loading-spinner">Loading...<\/td><\/tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loans Modal -->
+    <div id="loansModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-hand-holding-usd"></i> My Loans</h3>
+                <button class="close-btn" onclick="closeLoansModal();">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="contributions-table-container">
+                    <table class="contributions-table">
+                        <thead>
+                            <tr><th>Loan ID</th><th>Type</th><th>Amount</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="loansHistoryBody">
+                            <tr><td colspan="4" class="empty-state">No loans found<\/td><\/tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = '/api';
+        let currentMember = null;
+
+        // ========== LOGIN FUNCTIONS ==========
+        
+        async function doLogin() {
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!phone || !password) {
+                alert('Please enter phone and password');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: phone, password: password })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    localStorage.setItem('auth_token', result.data.token);
+                    localStorage.setItem('user', JSON.stringify(result.data.member));
+                    currentMember = result.data.member;
+                    
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainDashboard').classList.remove('hidden');
+                    document.getElementById('memberName').innerText = currentMember.full_name;
+                    
+                    await loadProfilePicture();
+                    await refreshDashboard();
+                    showNotification('Login successful! Welcome back!', 'success');
+                } else {
+                    alert('Login failed: ' + (result.message || 'Invalid credentials'));
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Login failed. Please try again.');
+            }
+        }
+        
+        // ========== PROFILE PICTURE FUNCTIONS ==========
+
+        async function loadProfilePicture() {
+            const token = localStorage.getItem('auth_token');
+            if (!token) return;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/members/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    const member = result.data;
+                    
+                    // Update profile info
+                    document.getElementById('profileName').textContent = member.full_name;
+                    document.getElementById('profileMemberId').textContent = `Member ID: ${member.member_id}`;
+                    
+                    const displayDiv = document.getElementById('profilePictureDisplay');
+                    
+                    if (member.profile_picture) {
+                        displayDiv.innerHTML = `<img src="${member.profile_picture}?t=${Date.now()}" class="profile-picture" alt="Profile Picture">`;
+                    } else {
+                        const initial = member.full_name.charAt(0).toUpperCase();
+                        displayDiv.innerHTML = `<div class="default-avatar">${initial}</div>`;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        async function uploadProfilePicture(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            // Validate file type
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                showNotification('❌ Please upload JPEG, PNG, GIF, or WEBP image', 'error');
+                input.value = '';
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('❌ Image size must be less than 5MB', 'error');
+                input.value = '';
+                return;
+            }
+            
+            // Show loading
+            const displayDiv = document.getElementById('profilePictureDisplay');
+            const originalContent = displayDiv.innerHTML;
+            displayDiv.innerHTML = '<div class="default-avatar"><i class="fas fa-spinner fa-spin"></i></div>';
+            
+            const formData = new FormData();
+            formData.append('profile_picture', file);
+            
+            const token = localStorage.getItem('auth_token');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/upload/profile-picture`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification('✅ Profile picture updated successfully!', 'success');
+                    await loadProfilePicture();
+                } else {
+                    displayDiv.innerHTML = originalContent;
+                    showNotification('❌ ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                displayDiv.innerHTML = originalContent;
+                showNotification('❌ Failed to upload picture. Please try again.', 'error');
+            }
+            
+            input.value = '';
+        }
+
+        async function removeProfilePicture() {
+            if (!confirm('Are you sure you want to remove your profile picture?')) return;
+            
+            const token = localStorage.getItem('auth_token');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/upload/profile-picture`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification('✅ Profile picture removed', 'success');
+                    await loadProfilePicture();
+                } else {
+                    showNotification('❌ ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Remove error:', error);
+                showNotification('❌ Failed to remove picture', 'error');
+            }
+        }
+        
+        // ========== LOAD CONTRIBUTIONS FROM DATABASE ==========
+        
+        async function loadUserContributions() {
+            const token = localStorage.getItem('auth_token');
+            if (!token) return [];
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/contributions/my-contributions`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    return result.data || [];
+                }
+                return [];
+            } catch (error) {
+                console.error('Error loading contributions:', error);
+                return [];
+            }
+        }
+        
+        // ========== LOAD ONLY APPROVED CONTRIBUTIONS FOR TOTAL ==========
+        
+        async function loadApprovedContributions() {
+            const token = localStorage.getItem('auth_token');
+            if (!token) return [];
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/contributions/my-contributions`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    const allContributions = result.data || [];
+                    return allContributions.filter(c => c.status === 'Approved');
+                }
+                return [];
+            } catch (error) {
+                console.error('Error loading approved contributions:', error);
+                return [];
+            }
+        }
+        
+        // ========== LOAD LOANS FROM DATABASE ==========
+        
+        async function loadUserLoans() {
+            const token = localStorage.getItem('auth_token');
+            if (!token) return { loans: [], active_count: 0, total_balance: 0 };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/loans/my-loans`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                console.log('Loan data received:', result);
+                
+                if (result.success) {
+                    return result.data;
+                }
+                return { loans: [], active_count: 0, total_balance: 0 };
+            } catch (error) {
+                console.error('Error loading loans:', error);
+                return { loans: [], active_count: 0, total_balance: 0 };
+            }
+        }
+        
+        // ========== REFRESH DASHBOARD ==========
+        
+        async function refreshDashboard() {
+            if (!currentMember) return;
+            
+            // Load ONLY APPROVED contributions for total
+            const approvedContributions = await loadApprovedContributions();
+            const totalContributions = approvedContributions.reduce((sum, c) => sum + parseFloat(c.amount), 0);
+            document.getElementById('userTotalContributions').innerHTML = `KES ${totalContributions.toLocaleString()}`;
+            
+            // Load loans
+            const loanData = await loadUserLoans();
+            document.getElementById('userActiveLoans').innerHTML = loanData.active_count || 0;
+            document.getElementById('userLoanBalance').innerHTML = `KES ${(loanData.total_balance || 0).toLocaleString()}`;
+        }
+        
+        // ========== PROCESS CONTRIBUTION ==========
+        
+        async function processContribution() {
+            if (!currentMember) {
+                alert('Please login first');
+                return;
+            }
+            
+            const amount = parseInt(document.getElementById('contributeAmount').value);
+            const method = document.getElementById('contributeMethod').value;
+            const transactionCode = document.getElementById('contributeTransactionCode').value;
+            const contributionMonth = document.getElementById('contributeMonth').value;
+            
+            if (!amount || amount < 100) {
+                alert('Please enter a valid amount (minimum KES 100)');
+                return;
+            }
+            
+            if (!contributionMonth) {
+                alert('Please select contribution month');
+                return;
+            }
+            
+            if (!method) {
+                alert('Please select payment method');
+                return;
+            }
+            
+            const token = localStorage.getItem('auth_token');
+            
+            if (!token) {
+                alert('Please login first');
+                return;
+            }
+            
+            const requestBody = {
+                amount: amount,
+                contribution_month: contributionMonth,
+                payment_method: method,
+                transaction_code: transactionCode || null
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/contributions`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification(`✅ Contribution of KES ${amount.toLocaleString()} submitted for admin approval!`, 'success');
+                    closeContributeModal();
+                    document.getElementById('contributeForm').reset();
+                    await refreshDashboard();
+                } else {
+                    alert('Error: ' + (result.message || 'Failed to record contribution'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to record contribution. Please try again.');
+            }
+        }
+        
+        // ========== VIEW CONTRIBUTIONS ==========
+        
+        async function viewMyContributions() {
+            if (!currentMember) return;
+            
+            const allContributions = await loadUserContributions();
+            const modal = document.getElementById('contributionsModal');
+            const tbody = document.getElementById('contributionsHistoryBody');
+            
+            const approvedTotal = allContributions.filter(c => c.status === 'Approved').reduce((sum, c) => sum + parseFloat(c.amount), 0);
+            const approvedCount = allContributions.filter(c => c.status === 'Approved').length;
+            
+            if (allContributions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No contributions found. Make your first contribution!<\/td><\/tr>';
+                document.getElementById('modalTotalContributions').innerHTML = 'KES 0';
+                document.getElementById('modalTotalCount').innerHTML = '0';
+            } else {
+                tbody.innerHTML = '';
+                
+                document.getElementById('modalTotalContributions').innerHTML = `KES ${approvedTotal.toLocaleString()}`;
+                document.getElementById('modalTotalCount').innerHTML = approvedCount;
+                
+                allContributions.forEach(c => {
+                    const date = new Date(c.created_at).toLocaleDateString();
+                    let statusHtml = '';
+                    let statusColor = '';
+                    
+                    if (c.status === 'Approved') {
+                        statusHtml = '<span class="status-paid"><i class="fas fa-check-circle"></i> Approved</span>';
+                        statusColor = '#27ae60';
+                    } else if (c.status === 'Pending') {
+                        statusHtml = '<span class="status-pending"><i class="fas fa-clock"></i> Pending Approval</span>';
+                        statusColor = '#f39c12';
+                    } else if (c.status === 'Rejected') {
+                        statusHtml = '<span class="status-rejected"><i class="fas fa-times-circle"></i> Rejected</span>';
+                        statusColor = '#e74c3c';
+                    } else {
+                        statusHtml = '<span class="status-paid">Paid</span>';
+                        statusColor = '#27ae60';
+                    }
+                    
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${date} (${new Date(c.contribution_month).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })})</td>
+                            <td style="color: ${statusColor}; font-weight: 600;">KES ${parseFloat(c.amount).toLocaleString()}</td>
+                            <td>${c.payment_method}</td>
+                            <td><span class="transaction-code">${c.transaction_code || '-'}</span></td>
+                            <td>${statusHtml}</td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        // ========== VIEW LOANS ==========
+        
+        async function viewMyLoans() {
+            if (!currentMember) return;
+            
+            const loanData = await loadUserLoans();
+            const modal = document.getElementById('loansModal');
+            const tbody = document.getElementById('loansHistoryBody');
+            
+            if (!loanData.loans || loanData.loans.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state"><i class="fas fa-hand-holding-usd"></i><br>No loans found. Apply for a loan!<\/td><\/tr>';
+            } else {
+                tbody.innerHTML = '';
+                loanData.loans.forEach(loan => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${loan.loan_id || 'N/A'}</td>
+                            <td>${loan.loan_type || 'N/A'}</td>
+                            <td>KES ${parseFloat(loan.amount).toLocaleString()}</td>
+                            <td><span class="status-paid">${loan.status}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        // ========== PROFILE FUNCTIONS ==========
+        
+        function openProfileModal() {
+            if (!currentMember) return;
+            document.getElementById('profileFullName').value = currentMember.full_name || '';
+            document.getElementById('profilePhone').value = currentMember.phone || '';
+            document.getElementById('profileEmail').value = currentMember.email || '';
+            document.getElementById('profileLocation').value = currentMember.location || 'Eldoret';
+            document.getElementById('profileModal').style.display = 'flex';
+        }
+        
+        function closeProfileModal() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+        
+        async function updateProfile() {
+            alert('Profile update feature coming soon');
+            closeProfileModal();
+        }
+        
+        // ========== MODAL CONTROLS ==========
+        
+        function openContributeModal() {
+            if (!currentMember) {
+                alert('Please login first');
+                return;
+            }
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            document.getElementById('contributeMonth').value = `${year}-${month}`;
+            document.getElementById('contributeModal').style.display = 'flex';
+        }
+        
+        function closeContributeModal() {
+            document.getElementById('contributeModal').style.display = 'none';
+            document.getElementById('contributeForm').reset();
+        }
+        
+        function closeContributionsModal() {
+            document.getElementById('contributionsModal').style.display = 'none';
+        }
+        
+        function closeLoansModal() {
+            document.getElementById('loansModal').style.display = 'none';
+        }
+        
+        function setAmount(amount) {
+            document.getElementById('contributeAmount').value = amount;
+        }
+        
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = 'alert';
+            notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i> ${message}`;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        function logout() {
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user');
+            currentMember = null;
+            document.getElementById('mainDashboard').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginPhone').value = '';
+            document.getElementById('loginPassword').value = '';
+            showNotification('Logged out successfully', 'success');
+        }
+        
+        // ========== INITIALIZE ==========
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('auth_token');
+            const user = localStorage.getItem('user');
+            
+            if (token && user) {
+                currentMember = JSON.parse(user);
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainDashboard').classList.remove('hidden');
+                document.getElementById('memberName').innerText = currentMember.full_name;
+                loadProfilePicture();
+                refreshDashboard();
+            }
+            
+            window.onclick = function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.style.display = 'none';
+                }
+            };
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+// ========== ID VERIFICATION FUNCTIONS ==========
+
+async function loadVerificationStatus() {
+    const token = localStorage.getItem('auth_token');
+    if (!token) return;
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/upload/my-verification`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const result = await response.json();
+        
+        if (result.success && result.data) {
+            const data = result.data;
+            const statusDiv = document.getElementById('verificationStatusDisplay');
+            const previewContainer = document.getElementById('idPreviewContainer');
+            const previewDiv = document.getElementById('idPreview');
+            
+            let statusHtml = '';
+            let statusClass = '';
+            
+            if (!data.id_document) {
+                statusHtml = '<span class="verification-status status-pending-verification">Not Submitted</span>';
+                previewContainer.style.display = 'none';
+            } else {
+                switch(data.id_verified) {
+                    case 'Pending':
+                        statusHtml = '<span class="verification-status status-pending-verification"><i class="fas fa-clock"></i> Pending Verification</span>';
+                        break;
+                    case 'Verified':
+                        statusHtml = '<span class="verification-status status-verified"><i class="fas fa-check-circle"></i> Verified</span>';
+                        break;
+                    case 'Rejected':
+                        statusHtml = '<span class="verification-status status-rejected"><i class="fas fa-times-circle"></i> Rejected</span>';
+                        if (data.id_verification_notes) {
+                            statusHtml += `<div style="font-size: 12px; margin-top: 5px; opacity: 0.8;">Reason: ${data.id_verification_notes}</div>`;
+                        }
+                        break;
+                }
+                
+                previewContainer.style.display = 'block';
+                const fileExt = data.id_document.split('.').pop();
+                if (fileExt === 'pdf') {
+                    previewDiv.innerHTML = `<a href="${data.id_document}" target="_blank" style="color: white;"><i class="fas fa-file-pdf"></i> View Document (PDF)</a>`;
+                } else {
+                    previewDiv.innerHTML = `<img src="${data.id_document}" class="id-preview" alt="ID Document">`;
+                }
+                
+                if (data.id_document_type) {
+                    previewDiv.innerHTML += `<div class="id-info"><small>${data.id_document_type.replace('_', ' ')}</small></div>`;
+                }
+            }
+            
+            statusDiv.innerHTML = statusHtml;
+        }
+    } catch (error) {
+        console.error('Error loading verification status:', error);
+    }
+}
+
+function openIdUploadModal() {
+    document.getElementById('idUploadModal').style.display = 'flex';
+    document.getElementById('idUploadForm').reset();
+    document.getElementById('idPreviewImage').style.display = 'none';
+}
+
+function closeIdUploadModal() {
+    document.getElementById('idUploadModal').style.display = 'none';
+}
+
+// Preview image before upload
+document.getElementById('idDocument')?.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    const previewDiv = document.getElementById('idPreviewImage');
+    const previewImg = document.getElementById('previewImg');
+    
+    if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            previewImg.src = event.target.result;
+            previewDiv.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    } else if (file && file.type === 'application/pdf') {
+        previewDiv.style.display = 'block';
+        previewImg.src = 'https://cdn-icons-png.flaticon.com/512/337/337946.png';
+        previewDiv.innerHTML = '<img id="previewImg" style="max-width: 100%; border-radius: 10px;"><div style="text-align: center;">PDF Document Selected</div>';
+        document.getElementById('previewImg').src = 'https://cdn-icons-png.flaticon.com/512/337/337946.png';
+    } else {
+        previewDiv.style.display = 'none';
+    }
+});
+
+async function uploadIdDocument() {
+    const token = localStorage.getItem('auth_token');
+    if (!token) {
+        alert('Please login first');
+        return;
+    }
+    
+    const idType = document.getElementById('idType').value;
+    const file = document.getElementById('idDocument').files[0];
+    
+    if (!idType || !file) {
+        alert('Please select ID type and upload a document');
+        return;
+    }
+    
+    const formData = new FormData();
+    formData.append('id_document', file);
+    formData.append('id_type', idType);
+    
+    const submitBtn = document.querySelector('#idUploadForm button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+    submitBtn.disabled = true;
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/upload/id-document`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` },
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showNotification('✅ ID document submitted for verification!', 'success');
+            closeIdUploadModal();
+            loadVerificationStatus();
+        } else {
+            showNotification('❌ ' + result.message, 'error');
+        }
+    } catch (error) {
+        console.error('Upload error:', error);
+        showNotification('❌ Failed to upload document', 'error');
+    } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+}
+
+// Update refreshDashboard to include verification status
+// Add this line inside refreshDashboard function:
+// await loadVerificationStatus();
+    </script>
+</body>
+</html>

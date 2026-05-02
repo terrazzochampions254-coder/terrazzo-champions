@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Lipa na M-Pesa | Premium PayBill Experience</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        /* animated background particles effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 50%, rgba(44, 155, 78, 0.08) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                              radial-gradient(circle at 40% 20%, rgba(249, 115, 22, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* floating orbs animation */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><circle cx="100" cy="150" r="40" fill="rgba(44,155,78,0.03)"/><circle cx="700" cy="500" r="80" fill="rgba(44,155,78,0.02)"/><circle cx="600" cy="100" r="60" fill="rgba(59,130,246,0.02)"/></svg>');
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* main card - glassmorphic premium design */
+        .mpesa-card {
+            max-width: 620px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(0px);
+            border-radius: 3rem;
+            box-shadow: 0 35px 68px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2) inset, 0 0 0 2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            position: relative;
+            z-index: 2;
+            animation: floatIn 0.6s ease-out;
+        }
+
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* header with gradient shine */
+        .header {
+            background: linear-gradient(135deg, #1b5e2f 0%, #2c9b4e 50%, #1f8a45 100%);
+            padding: 2rem 1.8rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: shimmer 8s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(-20%, -20%) rotate(0deg); }
+            100% { transform: translate(20%, 20%) rotate(360deg); }
+        }
+
+        .header h1 {
+            font-weight: 800;
+            font-size: clamp(1.6rem, 6vw, 2.2rem);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 i {
+            font-size: 2rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            animation: bounceSoft 2s infinite ease;
+        }
+
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .header p {
+            font-size: clamp(0.8rem, 3vw, 0.95rem);
+            opacity: 0.95;
+            margin-top: 8px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .paybill-badge {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(8px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* form area */
+        .payment-form {
+            padding: 2rem 1.8rem 1.8rem;
+            background: #ffffff;
+        }
+
+        /* input groups modern */
+        .input-group {
+            margin-bottom: 1.6rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #334155;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group label i {
+            width: 24px;
+            color: #2c9b4e;
+            font-size: 1rem;
+            background: #e8f5e9;
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .input-field {
+            display: flex;
+            align-items: center;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.5rem;
+            background: #fafcff;
+            transition: all 0.3s ease;
+            padding: 0 1.2rem;
+            min-height: 58px;
+        }
+
+        .input-field:focus-within {
+            border-color: #2c9b4e;
+            box-shadow: 0 0 0 4px rgba(44, 155, 78, 0.15);
+            background: white;
+            transform: translateY(-1px);
+        }
+
+        .input-field i {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            margin-right: 14px;
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+
+        .input-field:focus-within i {
+            color: #2c9b4e;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 0.9rem 0;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: 'Inter', monospace;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .input-field input::placeholder {
+            color: #cbd5e1;
+            font-weight: 400;
+        }
+
+        .currency-symbol {
+            font-weight: 800;
+            color: #1e3a5f;
+            background: #eef2ff;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-right: 10px;
+        }
+
+        .helper {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 6px;
+            margin-left: 38px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* info card premium */
+        .info-row {
+            background: linear-gradient(115deg, #f0fdf4 0%, #eaf9ed 100%);
+            border-radius: 1.5rem;
+            padding: 1rem 1.4rem;
+            margin: 1.5rem 0 1.8rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #c8e6d0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: #166534;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-value {
+            font-weight: 800;
+            font-size: 0.9rem;
+            font-family: monospace;
+            background: white;
+            padding: 6px 16px;
+            border-radius: 60px;
+            color: #14532d;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* ========== INTERACTIVE BUTTON ========== */
+        .pay-btn {
+            width: 100%;
+            background: linear-gradient(105deg, #1e6e3a 0%, #2c9b4e 100%);
+            border: none;
+            padding: 1.1rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: white;
+            border-radius: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            margin-top: 0.5rem;
+            box-shadow: 0 15px 30px -10px rgba(44, 155, 78, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        .pay-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .pay-btn:hover::before {
+            left: 100%;
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 22px 40px -12px rgba(44, 155, 78, 0.6);
+            background: linear-gradient(105deg, #1f8242 0%, #38b55a 100%);
+        }
+
+        .pay-btn:active {
+            transform: translateY(2px) scale(0.98);
+            transition: 0.05s;
+            box-shadow: 0 8px 20px -8px rgba(44, 155, 78, 0.6);
+        }
+
+        .pay-btn i {
+            font-size: 1.3rem;
+            transition: transform 0.2s;
+        }
+
+        .pay-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .pay-btn:disabled {
+            opacity: 0.7;
+            transform: scale(0.98);
+            cursor: not-allowed;
+            filter: grayscale(0.05);
+        }
+
+        /* response message modern */
+        .response-message {
+            margin-top: 1.8rem;
+            padding: 1.1rem;
+            border-radius: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2edf2;
+            transition: all 0.3s ease;
+            line-height: 1.45;
+        }
+
+        .response-message i {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .response-message.success {
+            background: linear-gradient(135deg, #e9f9ef, #e0f4e8);
+            border-left: 5px solid #2c9b4e;
+            color: #0a3622;
+        }
+
+        .response-message.error {
+            background: linear-gradient(135deg, #fff0ef, #ffe6e3);
+            border-left: 5px solid #dc2626;
+            color: #991b1b;
+        }
+
+        .response-message.info {
+            background: linear-gradient(135deg, #eff6ff, #eef2ff);
+            border-left: 5px solid #3b82f6;
+            color: #1e3a8a;
+        }
+
+        .receipt-block {
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            padding: 12px;
+            border-radius: 1.2rem;
+            font-size: 0.72rem;
+            border: 1px solid #cfe3d4;
+            font-family: monospace;
+            word-break: break-word;
+        }
+
+        /* footer */
+        .footer-note {
+            padding: 1rem 1.8rem 1.3rem;
+            text-align: center;
+            font-size: 0.68rem;
+            color: #5b7c9e;
+            border-top: 1px solid #eef2f8;
+            background: #fefefe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* responsiveness */
+        @media (max-width: 550px) {
+            .payment-form {
+                padding: 1.5rem;
+            }
+            .header {
+                padding: 1.5rem 1.2rem;
+            }
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .input-field {
+                min-height: 52px;
+                padding: 0 1rem;
+            }
+            .pay-btn {
+                padding: 0.95rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* input number styling */
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        
+        /* glow effect */
+        @keyframes gentleGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(44, 155, 78, 0); }
+            50% { box-shadow: 0 0 0 6px rgba(44, 155, 78, 0.1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mpesa-card">
+    <div class="header">
+        <h1>
+            <i class="fas fa-mobile-alt"></i> 
+            Lipa na M-Pesa
+        </h1>
+        <p>Premium PayBill • Instant • Secure</p>
+        <div class="paybill-badge">
+            <i class="fas fa-receipt"></i> Business PayBill Service
+        </div>
+    </div>
+
+    <div class="payment-form">
+        <!-- PayBill Number -->
+        <div class="input-group">
+            <label><i class="fas fa-building"></i> PayBill Number</label>
+            <div class="input-field">
+                <i class="fas fa-hashtag"></i>
+                <input type="text" id="paybillNumber" value="898998" placeholder="e.g. 898998" maxlength="10" inputmode="numeric">
+            </div>
+            <div class="helper"><i class="fas fa-info-circle"></i> Business shortcode (5-7 digits)</div>
+        </div>
+
+        <!-- Account Reference -->
+        <div class="input-group">
+            <label><i class="fas fa-tag"></i> Account / Reference</label>
+            <div class="input-field">
+                <i class="fas fa-user-circle"></i>
+                <input type="text" id="accountRef" value="INV-PAYBILL-001" placeholder="Invoice / Customer ID">
+            </div>
+            <div class="helper"><i class="fas fa-asterisk"></i> Required for payment tracking</div>
+        </div>
+
+        <!-- Amount -->
+        <div class="input-group">
+            <label><i class="fas fa-coins"></i> Amount (KES)</label>
+            <div class="input-field">
+                <i class="fas fa-kenyan-currency-sign"></i>
+                <span class="currency-symbol">KSh</span>
+                <input type="number" id="amount" value="550" step="1" min="10" max="150000" placeholder="Enter amount">
+            </div>
+            <div class="helper"><i class="fas fa-chart-line"></i> Min KES 10 | Max KES 150,000</div>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="input-group">
+            <label><i class="fas fa-phone-alt"></i> M-Pesa Number</label>
+            <div class="input-field">
+                <i class="fas fa-sim-card"></i>
+                <input type="tel" id="phoneNumber" value="254712345678" placeholder="2547XXXXXXXX or 07XXXXXXXX">
+            </div>
+            <div class="helper"><i class="fas fa-shield-alt"></i> Registered mobile number</div>
+        </div>
+
+        <!-- Info badge -->
+        <div class="info-row">
+            <span class="info-label"><i class="fas fa-bolt"></i> Lipa Na M-Pesa</span>
+            <span class="info-value">PayBill • Instant Confirmation</span>
+        </div>
+
+        <!-- Interactive button with ripple simulation -->
+        <button class="pay-btn" id="simulatePaymentBtn">
+            <i class="fas fa-arrow-right-to-bracket"></i> 
+            <span>SIMULATE PAYMENT</span>
+            <i class="fas fa-mobile-screen-button" style="font-size: 1.1rem;"></i>
+        </button>
+
+        <div id="responseArea" class="response-message info">
+            <i class="fas fa-sparkles"></i>
+            <span>Ready to pay. Tap the interactive button — secure STK Push simulation.</span>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-lock"></i> 256-bit Encrypted Simulation
+        <i class="fas fa-circle" style="font-size: 0.3rem;"></i>
+        <i class="fas fa-globe"></i> Works on all devices
+    </div>
+</div>
+
+<script>
+    // ========== BEAUTIFUL MPESA PAYBILL SIMULATION ==========
+    
+    function validatePhone(phoneRaw) {
+        let cleaned = phoneRaw.trim().replace(/\s+/g, '');
+        if (cleaned.startsWith('+')) cleaned = cleaned.substring(1);
+        if (/^254[0-9]{9}$/.test(cleaned)) return { valid: true, formatted: cleaned };
+        if (/^0[0-9]{9}$/.test(cleaned)) return { valid: true, formatted: '254' + cleaned.substring(1) };
+        if (/^[17][0-9]{8}$/.test(cleaned)) return { valid: true, formatted: '254' + cleaned };
+        return { valid: false, formatted: null };
+    }
+
+    function generateTransactionID() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+        let code = 'MPESA';
+        for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+        return code + Date.now().toString().slice(-6);
+    }
+
+    function simulateMpesaPush(payload) {
+        return new Promise((resolve) => {
+            const delay = 900 + Math.random() * 800;
+            setTimeout(() => {
+                const isSuccess = Math.random() < 0.92;
+                const transactionId = generateTransactionID();
+                const timestamp = new Date().toLocaleString('en-KE', { hour12: true, hour: 'numeric', minute: '2-digit', second: '2-digit', day: 'numeric', month: 'short', year: 'numeric' });
+                
+                if (isSuccess && payload.amount >= 10 && payload.amount <= 150000) {
+                    resolve({
+                        success: true,
+                        message: `✓ STK Push sent to ${payload.phoneMasked}. Enter PIN to complete.`,
+                        receipt: {
+                            transactionId: transactionId,
+                            amount: payload.amount,
+                            paybill: payload.paybill,
+                            account: payload.account,
+                            phone: payload.phoneMasked,
+                            time: timestamp,
+                            status: "Completed Successfully"
+                        }
+                    });
+                } else {
+                    const errorList = [
+                        "⚠️ Insufficient funds. Please top up M-Pesa.",
+                        "⏱️ STK Push timeout. Check network coverage.",
+                        "❌ Invalid PayBill number. Business not registered.",
+                        "📝 Account reference rejected by merchant.",
+                        "🔄 Transaction cancelled by user or system."
+                    ];
+                    resolve({ success: false, message: errorList[Math.floor(Math.random() * errorList.length)], receipt: null });
+                }
+            }, delay);
+        });
+    }
+
+    async function handlePayment() {
+        const paybillEl = document.getElementById('paybillNumber');
+        const accountEl = document.getElementById('accountRef');
+        const amountEl = document.getElementById('amount');
+        const phoneEl = document.getElementById('phoneNumber');
+        const responseDiv = document.getElementById('responseArea');
+        const payBtn = document.getElementById('simulatePaymentBtn');
+
+        responseDiv.className = 'response-message info';
+        
+        let paybill = paybillEl.value.trim();
+        if (!paybill || !/^\d{5,7}$/.test(paybill)) {
+            responseDiv.className = 'response-message error';
+            responseDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i><span>PayBill must be 5-7 digits. Example: 898998</span>`;
+            return;
+        }
+
+        let accountRef = accountEl.value.trim();
+        if (!accountRef) {
+            responseDiv.className = 'response-message error';
+            responseDiv.innerHTML = `<i class="fas fa-receipt"></i><span>Account/Reference is required.</span>`;
+            return;
+        }
+        if (accountRef.length > 60) {
+            responseDiv.className = 'response-message error';
+            responseDiv.innerHTML = `<i class="fas fa-receipt"></i><span>Reference too long (max 60).</span>`;
+            return;
+        }
+
+        let amount = parseFloat(amountEl.value);
+        if (isNaN(amount) || amount < 10) {
+            responseDiv.className = 'response-message error';
+            responseDiv.innerHTML = `<i class="fas fa-coins"></i><span>Minimum amount is KES 10.</span>`;
+            return;
+        }
+        if (amount > 150000) {
+            responseDiv.className = 'response-message error';
+            responseDiv.innerHTML = `<i class="fas fa-coins"></i><span>Maximum amount KES 150,000.</span>`;
+            return;
+        }
+        const formattedAmount = amount.toFixed(2);
+
+        const phoneRaw = phoneEl.value.trim();
+        const phoneValidation = validatePhone(phoneRaw);
+        if (!phoneValidation.valid) {
+            responseDiv.className = 'response-message error';
+            responseDiv.innerHTML = `<i class="fas fa-phone-slash"></i><span>Invalid phone. Use 254712345678 or 0712345678.</span>`;
+            return;
+        }
+        const fullPhone = phoneValidation.formatted;
+        const maskedPhone = fullPhone.slice(0, 6) + '****' + fullPhone.slice(-2);
+
+        const payload = {
+            paybill, account: accountRef, amount: formattedAmount, phoneNumber: fullPhone, phoneMasked: maskedPhone
+        };
+
+        responseDiv.className = 'response-message info';
+        responseDiv.innerHTML = `<i class="fas fa-spinner fa-pulse"></i><span>Initiating secure STK Push to ${maskedPhone} ...</span>`;
+        
+        payBtn.disabled = true;
+        const originalText = payBtn.innerHTML;
+        payBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> PROCESSING...';
+
+        try {
+            const result = await simulateMpesaPush(payload);
+            if (result.success && result.receipt) {
+                const r = result.receipt;
+                responseDiv.className = 'response-message success';
+                responseDiv.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <div style="flex:1">
+                        <strong>✅ Payment Initiated!</strong><br>
+                        ${result.message}<br>
+                        <div class="receipt-block">
+                            <i class="fas fa-receipt"></i> <strong>Receipt</strong><br>
+                            PayBill: ${r.paybill} | Acc: ${escapeHtml(r.account)}<br>
+                            Amount: KES ${r.amount} | ${r.phone}<br>
+                            Code: ${r.transactionId}<br>
+                            ${r.time}<br>
+                            <span style="color:#166534;">✓ Transaction simulated</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                responseDiv.className = 'response-message error';
+                responseDiv.innerHTML = `<i class="fas fa-times-circle"></i><div><strong>Transaction Failed</strong><br>${result.message}<br><span style="font-size:0.7rem;">Check details & try again.</span></div>`;
+            }
+        } catch (err) {
+            responseDiv.className = 'response-message error';
+            responseDiv.innerHTML = `<i class="fas fa-bug"></i><span>Error: ${err.message || "Gateway timeout"}</span>`;
+        } finally {
+            payBtn.disabled = false;
+            payBtn.innerHTML = originalText;
+        }
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    const btn = document.getElementById('simulatePaymentBtn');
+    btn.addEventListener('click', handlePayment);
+    
+    ['paybillNumber', 'accountRef', 'amount', 'phoneNumber'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('keypress', (e) => { if (e.key === 'Enter') handlePayment(); });
+    });
+    
+    // Add interactive ripple effect on button click (visual only)
+    btn.addEventListener('mousedown', function(e) {
+        this.style.transform = 'scale(0.97)';
+        setTimeout(() => { if (this.style) this.style.transform = ''; }, 120);
+    });
+    btn.addEventListener('mouseup', () => { btn.style.transform = ''; });
+</script>
+</body>
+</html>
